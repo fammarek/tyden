@@ -250,7 +250,7 @@ Version 0.11.0. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Not
 73 Gerichte, 35 Backrezepte.
 
 Offen:
-- Der Nutzer hat die 66 Rezepte noch nicht durchgesehen; `ok` steht fast überall auf
+- Der Nutzer hat die 73 Rezepte noch nicht durchgesehen; `ok` steht fast überall auf
   `false`. Danach wäre der Kartensatz neu zu drucken.
 - Ohne Rezept: Flammkuchen (TM6), Lachsburger, Bratwurstcarbonara. Karotten-
   Kartoffelsuppe bleibt absichtlich ohne.
