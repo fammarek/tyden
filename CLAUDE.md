@@ -195,6 +195,11 @@ durchgehen. Wasser steht nie auf einer Liste.
   Cloud-Sitzung ist gstatic gesperrt; für echte Tests `npm pack firebase@10.12.2` und
   die Anfragen per `page.route` aus dem Paket beantworten. Wegen der Schlüssel-
   beschränkung klappt ein echter Test nur mit Referer `https://fammarek.github.io/`.
+- Firestore läuft mit `experimentalForceLongPolling` (iOS-Web-Apps). Nach „Verbinden“ und
+  „Jetzt abgleichen und prüfen“ zählt `syncNachweis()` per Firestore-REST, was unter dem
+  Familien-Code liegt, und zeigt das in `#syncErgebnis`. Echter Test in der Cloud-Sitzung:
+  `https://fammarek.github.io/tyden/**` per `context.route` aus dem Arbeitsverzeichnis
+  bedienen, Playwright mit `proxy: {server: process.env.HTTPS_PROXY}`.
 - Tests: `window.firebase` vor dem Laden durch eine Attrappe ersetzen (compat-API mit
   `collection().doc().collection()`, `onSnapshot`, `set`, `update` mit `FieldPath`).
 - Falle: Übernommene Objekte immer kopieren. Teilen sich DB und Basis ein Objekt,
@@ -248,7 +253,7 @@ Fehler nicht auf. Vor dem Ausliefern alle Reiter einmal durchklicken.
 
 ## Stand
 
-Version 0.11.2. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
+Version 0.12.0. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
 73 Gerichte, 35 Backrezepte.
 
 Offen:

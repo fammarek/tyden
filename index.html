@@ -405,10 +405,45 @@
 <dialog id="dSettings"><div class="sheet">
   <div class="top" style="background:var(--pine)">
     <button class="x" data-close>&times;</button>
-    <p class="lbl light">Einstellungen</p>
-    <h2>Google Kalender</h2>
+    <p class="lbl light">Týden</p>
+    <h2>Einstellungen</h2>
   </div>
   <div class="sbody">
+    <h3>Alle Geräte abgleichen</h3>
+    <div id="syncStatus" class="gstatus"></div>
+    <div id="syncEinrichten">
+      <p class="hint">Damit iPad und iPhone dasselbe zeigen: Essensplan, Einkaufs- und Backliste
+        mit Haken, Vorrat, Rezepte, Vorhaben und Notizen. Auf <b>jedem</b> Gerät denselben
+        Einladungscode einfügen und auf <b>Verbinden</b> tippen.</p>
+      <div class="field">
+        <label class="lbl">Einladungscode (beginnt mit TYDEN1:)</label>
+        <textarea id="syncEinladung" rows="3" autocapitalize="off" autocorrect="off" spellcheck="false"
+          placeholder="TYDEN1:…"></textarea>
+      </div>
+      <div class="baracts"><button class="btn" id="syncVerbinden">Verbinden</button></div>
+      <details class="syncmanuell">
+        <summary>Ohne Einladungscode einrichten (eigenes Firebase-Projekt)</summary>
+        <div class="field">
+          <label class="lbl">Firebase-Konfiguration (den ganzen Schnipsel mit apiKey einfügen)</label>
+          <textarea id="syncKonfig" rows="4" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+        </div>
+        <div class="field">
+          <label class="lbl">Familien-Code (leer lassen, dann erzeugt die App einen)</label>
+          <input id="syncCode" autocapitalize="off" autocorrect="off" spellcheck="false">
+        </div>
+      </details>
+    </div>
+    <div id="syncVerbunden">
+      <div class="baracts">
+        <button class="btn" id="syncJetzt">Jetzt abgleichen und prüfen</button>
+        <button class="btn ghost" id="syncKopieren">Einladungscode für weiteres Gerät</button>
+        <button class="btn ghost" id="syncTrennen">Trennen</button>
+      </div>
+      <p class="hint">Der Einladungscode ist der Schlüssel zu allen Daten. Nur innerhalb der Familie weitergeben.</p>
+    </div>
+    <div id="syncErgebnis" class="syncergebnis" hidden></div>
+    <hr>
+    <h3>Google Kalender</h3>
     <div id="gStatus" class="gstatus"></div>
     <div class="field">
       <label class="lbl">OAuth Client-ID</label>
@@ -424,37 +459,12 @@
       in der Google Cloud Console unter <b>Zielgruppe</b> den Veröffentlichungsstatus von
       <b>Testen</b> auf <b>Produktion</b> setzen — im Testmodus läuft die Freigabe nach sieben Tagen ab.</p>
     <div id="gCals"></div>
-    <hr>
-    <h3>Alle Geräte abgleichen</h3>
-    <div id="syncStatus" class="gstatus"></div>
-    <div id="syncEinrichten">
-      <p class="hint">Mit Google Firebase sehen alle Geräte der Familie denselben Stand:
-        Essensplan, Einkaufs- und Backliste mit Haken, Vorrat, Rezepte, Vorhaben, Tagesnotizen
-        und Notizen. Die Pencil-Zeichnungen bleiben auf dem Gerät. Einrichtung in <b>README.md</b>.</p>
-      <div class="field">
-        <label class="lbl">Einladung (beginnt mit TYDEN1:) — auch beim ersten Gerät hier einfügen</label>
-        <textarea id="syncEinladung" rows="2" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
-      </div>
-      <p class="hint">Die beiden Felder darunter nur, wenn du keine Einladung hast und Firebase selbst eingerichtet hast. Mit Einladung bleiben sie leer.</p>
-      <div class="field">
-        <label class="lbl">Firebase-Konfiguration (den ganzen Schnipsel mit apiKey einfügen)</label>
-        <textarea id="syncKonfig" rows="4" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
-      </div>
-      <div class="field">
-        <label class="lbl">Familien-Code (leer lassen, dann erzeugt die App einen)</label>
-        <input id="syncCode" autocapitalize="off" autocorrect="off" spellcheck="false">
-      </div>
-      <div class="baracts"><button class="btn" id="syncVerbinden">Abgleich einrichten</button></div>
+    <div class="baracts">
+      <button class="btn" id="gConnect">Mit Google verbinden</button>
+      <button class="btn ghost" id="gDisconnect">Trennen</button>
     </div>
-    <div id="syncVerbunden">
-      <p class="hint">Für jedes weitere Gerät: Einladung schicken, dort in Týden unter Zahnrad →
-        Alle Geräte abgleichen einfügen. Wer die Einladung hat, sieht alle Daten — nur innerhalb
-        der Familie weitergeben.</p>
-      <div class="baracts">
-        <button class="btn" id="syncKopieren">Einladung weitergeben</button>
-        <button class="btn ghost" id="syncTrennen">Abgleich beenden</button>
-      </div>
-    </div>
+    <p class="hint">Die Verbindung zum Kalender gilt nur für dieses Gerät. Ohne sie funktioniert
+      alles andere trotzdem.</p>
     <hr>
     <h3>Rezepte ins Repository</h3>
     <div id="ghStatus" class="gstatus"></div>
@@ -521,8 +531,6 @@
     </div>
   </div>
   <div class="sfoot">
-    <button class="btn" id="gConnect">Mit Google verbinden</button>
-    <button class="btn ghost" id="gDisconnect">Trennen</button>
     <button class="btn ghost" data-close style="margin-left:auto">Schließen</button>
   </div>
 </div></dialog>

@@ -328,6 +328,7 @@ function syncEmpfangen(snap){
   syncStatus();
   // Was hier lokal anders ist oder in Firebase noch fehlt, hinausschicken
   if (!warBereit || geaendert) syncSenden();
+  if (!warBereit && syncPruefung) setTimeout(syncNachweis, 2500);
 }
 /* Speichern ohne erneuten Anstoß, sonst schaukelt es sich hoch. */
 function saveLokal(){
@@ -364,18 +365,22 @@ async function syncStarten(){
     await firebaseLaden();
     const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(g.config);
     syncFs = app.firestore();
-    try { syncFs.settings({experimentalAutoDetectLongPolling: true, merge: true}); } catch(e){}
+    // Long-Polling statt Streaming: die Live-Leitung von Firestore bleibt in
+    // Web-Apps vom Home-Bildschirm unter iOS sonst gern hängen
+    try { syncFs.settings({experimentalForceLongPolling: true, merge: true}); } catch(e){}
     basisLaden();
     syncBereit = false;
     if (syncAbmelden) syncAbmelden();
     syncAbmelden = syncSammlung().onSnapshot({includeMetadataChanges: true}, syncEmpfangen, err => {
       syncFehler = fehlerText(err);
       syncStatus();
+      if (syncPruefung) syncErgebnis("✗ Nicht verbunden. " + syncFehler, "warn");
     });
     syncStatus();
   } catch(err){
     syncFehler = err.message;
     syncStatus();
+    if (syncPruefung) syncErgebnis("✗ Nicht verbunden. " + syncFehler, "warn");
   }
 }
 function syncTrennen(){
@@ -392,6 +397,61 @@ function syncTrennen(){
   setTimeout(() => location.reload(), 1200);
 }
 
+/* ---------- Nachweis ----------
+   Nach dem Verbinden fragt die App Firebase unabhängig vom Live-Abgleich,
+   was dort für diese Familie liegt. Erst das zeigt sicher, dass es geklappt hat. */
+let syncPruefung = false;
+let syncPruefTimer = null;
+function syncErgebnis(text, art){
+  const el = $("#syncErgebnis");
+  if (!el) return;
+  el.hidden = !text;
+  el.textContent = text || "";
+  el.className = "syncergebnis" + (art ? " " + art : "");
+}
+async function syncZaehlen(){
+  const g = syncGespeichert();
+  const url = "https://firestore.googleapis.com/v1/projects/" + g.config.projectId +
+    "/databases/(default)/documents/familien/" + encodeURIComponent(g.code) +
+    "/daten?pageSize=300&mask.fieldPaths=x&key=" + encodeURIComponent(g.config.apiKey);
+  const r = await fetch(url);
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((d.error && d.error.message) || ("Firebase meldet " + r.status));
+  return (d.documents || []).map(x => x.name.split("/").pop());
+}
+async function syncNachweis(){
+  clearTimeout(syncPruefTimer);
+  try {
+    const docs = await syncZaehlen();
+    const wochen = docs.filter(n => n.indexOf("woche_") === 0).length;
+    syncErgebnis(docs.length
+      ? "✓ Verbunden. In Firebase liegen jetzt " + docs.length + " Bereiche dieser Familie, davon " +
+        wochen + (wochen === 1 ? " Woche" : " Wochen") + ". Dieses Gerät zeigt denselben Stand."
+      : "✓ Verbunden, aber in Firebase liegt noch nichts. Gleich noch einmal prüfen.", docs.length ? "ok" : "warn");
+  } catch(err){
+    syncErgebnis("✗ Firebase ließ sich nicht abfragen: " + err.message, "warn");
+  }
+  syncPruefung = false;
+}
+function syncPruefen(){
+  syncPruefung = true;
+  syncErgebnis("Verbinde mit Firebase …", "busy");
+  clearTimeout(syncPruefTimer);
+  syncPruefTimer = setTimeout(async () => {
+    if (syncBereit) return;
+    // Keine Live-Verbindung: Ist Firebase überhaupt erreichbar?
+    try {
+      await syncZaehlen();
+      syncErgebnis("✗ Keine Live-Verbindung nach 25 Sekunden, obwohl Firebase erreichbar ist. " +
+        "Bitte Týden ganz schließen und neu öffnen. Hilft das nicht, ein Bildschirmfoto an Claude.", "warn");
+    } catch(err){
+      syncErgebnis("✗ Firebase ist nicht erreichbar: " + err.message + " Ist das Gerät online?", "warn");
+    }
+    syncPruefung = false;
+  }, 25000);
+  if (syncBereit){ syncSenden(); setTimeout(syncNachweis, 2500); }
+}
+
 /* ---------- Oberfläche ---------- */
 function syncStatus(){
   const el = $("#syncStatus");
@@ -399,11 +459,11 @@ function syncStatus(){
   const g = syncGespeichert();
   let t, art = "";
   if (syncFehler){ t = syncFehler; art = " warn"; }
-  else if (!g){ t = "Nicht eingerichtet. Die Daten liegen nur auf diesem Gerät."; }
+  else if (!g){ t = "Dieses Gerät ist nicht verbunden. Die Daten liegen nur hier."; }
   else if (!syncBereit){ t = "Verbinde …"; }
   else {
     const z = new Date(syncZuletzt);
-    t = "Verbunden. Zuletzt abgeglichen um " + z.getHours() + ":" +
+    t = "✓ Dieses Gerät ist verbunden. Zuletzt abgeglichen um " + z.getHours() + ":" +
       String(z.getMinutes()).padStart(2, "0") + " Uhr.";
     art = " on";
   }
@@ -419,25 +479,42 @@ function syncStatus(){
   }
 }
 function syncVerbinden(){
-  const einl = einladungLesen($("#syncEinladung").value);
-  let d = einl;
+  // Leerzeichen und Zeilenumbrüche vom Kopieren entfernen
+  const roh = $("#syncEinladung").value.replace(/\s+/g, "");
+  let d = einladungLesen(roh);
+  if (!d && roh){
+    syncErgebnis("✗ Der Einladungscode ist unvollständig oder beschädigt. Bitte noch einmal ganz kopieren: " +
+      "er beginnt mit TYDEN1: und ist sehr lang.", "warn");
+    return;
+  }
   if (!d){
     const config = konfigLesen($("#syncKonfig").value);
-    if (!config){ toast("Die Firebase-Konfiguration fehlt oder ist unvollständig"); return; }
+    if (!config){ syncErgebnis("✗ Bitte zuerst den Einladungscode einfügen.", "warn"); return; }
     let code = codeSauber($("#syncCode").value);
     if (!code){ code = codeNeu(); }
-    if (code.replace(/-/g, "").length < 20){ toast("Der Familien-Code braucht mindestens 20 Zeichen"); return; }
+    if (code.replace(/-/g, "").length < 20){ syncErgebnis("✗ Der Familien-Code braucht mindestens 20 Zeichen.", "warn"); return; }
     d = {config: config, code: code};
   }
   d.code = codeSauber(d.code);
   syncSpeichern(d);
   syncFehler = "";
   syncStatus();
+  syncPruefen();
   syncStarten();
-  toast("Abgleich wird eingerichtet");
 }
 function initSync(){
   const v = $("#syncVerbinden"); if (v) v.onclick = syncVerbinden;
+  const j = $("#syncJetzt");
+  if (j) j.onclick = () => {
+    if (!syncFs){ syncPruefen(); syncStarten(); return; }
+    syncPruefen();
+  };
+  // Der Punkt oben links führt direkt zum Abgleich
+  const punkt = $("#syncPunkt");
+  if (punkt) punkt.onclick = () => {
+    $("#openSettings").click();
+    setTimeout(() => { const h = $("#syncStatus"); if (h) h.scrollIntoView({block: "start"}); }, 150);
+  };
   const t = $("#syncTrennen");
   if (t) t.onclick = () => {
     if (confirm("Abgleich auf diesem Gerät beenden? Die Daten bleiben hier und in Firebase erhalten.")) syncTrennen();

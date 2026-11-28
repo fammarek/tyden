@@ -9,6 +9,28 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.12.0 — 28. November 2026
+
+**Geändert**
+- Die Einstellungen sind neu geordnet und heißen auch so: oben "Alle Geräte
+  abgleichen", darunter "Google Kalender" mit eigenen Knöpfen. Bisher stand über allem
+  "Google Kalender", und die Google-Knöpfe klebten unten am Dialog.
+- Abgleich einrichten: nur noch ein Feld für den Einladungscode und ein Knopf
+  "Verbinden". Die Felder für ein eigenes Firebase-Projekt sind eingeklappt.
+- Nach dem Verbinden steht direkt unter dem Knopf, ob es geklappt hat: "Verbinde …",
+  dann "✓ Verbunden" mit der Zahl der Bereiche, die nachweislich in Firebase liegen,
+  oder "✗" mit dem Grund. Ein beschädigter oder unvollständig kopierter Code wird
+  sofort gemeldet; Leerzeichen und Zeilenumbrüche vom Kopieren stören nicht mehr.
+- Neuer Knopf "Jetzt abgleichen und prüfen" für verbundene Geräte.
+- Der Punkt neben der Versionsnummer ist größer, auch ohne Abgleich als Kreis sichtbar
+  und führt beim Antippen direkt zum Abgleich.
+
+**Behoben**
+- Die Live-Verbindung zu Firebase nutzt jetzt ein einfacheres Verfahren, das in
+  Web-Apps vom Home-Bildschirm unter iOS zuverlässiger läuft.
+
+---
+
 ## v0.11.2 — 28. November 2026
 
 **Behoben**

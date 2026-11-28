@@ -232,8 +232,17 @@ dialog::backdrop{background:rgba(27,42,33,.55);backdrop-filter:blur(3px)}
   font-size:.86rem;margin-bottom:1rem}
 .gstatus{border-radius:9px;padding:.6rem .85rem;margin-bottom:.9rem;font-size:.88rem;
   background:rgba(44,81,64,.1);border:1px solid var(--line)}
-.syncpunkt{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-left:.45rem;
+.syncpunkt{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-left:.45rem;
   vertical-align:middle;background:transparent}
+.syncergebnis{border-radius:9px;padding:.7rem .9rem;margin:.6rem 0 .9rem;font-size:.92rem;line-height:1.4;
+  border:1.5px solid var(--line);background:#fff}
+.syncergebnis.busy{border-style:dashed;color:var(--muted)}
+.syncergebnis.ok{border-color:var(--leaf);background:rgba(71,117,90,.14)}
+.syncergebnis.warn{border-color:rgba(155,60,50,.55);background:rgba(155,60,50,.1)}
+.syncmanuell{margin-top:.9rem;font-size:.85rem;color:var(--muted)}
+.syncmanuell summary{cursor:pointer;margin-bottom:.6rem}
+.syncpunkt{cursor:pointer;border:1.5px solid var(--ghost)}
+.syncpunkt.on,.syncpunkt.warn{border-color:transparent}
 .syncpunkt.on{background:var(--leaf)}
 .syncpunkt.warn{background:#9B3C32}
 .gstatus.on{background:rgba(71,117,90,.16);border-color:var(--leaf)}
@@ -632,6 +641,8 @@ body.hat-balken .site{padding-right:3.2rem}
     margin-right:-.7rem;padding-right:.7rem;padding-bottom:.15rem}
   .baracts::-webkit-scrollbar{display:none}
   .baracts .btn{flex:none}
+  /* in Dialogen lieber umbrechen, dort wischt niemand seitlich */
+  dialog .baracts{flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:0}
   .bar{gap:.45rem .8rem}
   .bar h2{font-size:1.25rem}
   .barcats{flex-basis:100%;order:2}

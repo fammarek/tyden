@@ -1,4 +1,4 @@
-# Týden · Wochenplan — v0.11.2
+# Týden · Wochenplan — v0.12.0
 
 Ein Wochenplaner fürs iPad: Kalender, Essensplan, Einkaufsliste und ein Notizblock
 für den Apple Pencil. Alles liegt in einer statischen Webseite. Die Daten bleiben
@@ -176,10 +176,11 @@ speichern**, sicher ist sicher.
 
 **4 · In Týden einrichten**
 
-1. Auf dem ersten iPad: Zahnrad → **Alle Geräte abgleichen**.
+1. Auf dem ersten iPad: Zahnrad → **Alle Geräte abgleichen** → *Ohne Einladungscode
+   einrichten* aufklappen.
 2. Den Schnipsel ins Feld *Firebase-Konfiguration* einfügen. Das Feld *Familien-Code*
    leer lassen, dann erzeugt die App einen sicheren.
-3. **Abgleich einrichten**. Nach ein paar Sekunden steht dort „Verbunden“, und neben
+3. **Verbinden**. Nach ein paar Sekunden steht dort „Verbunden“, und neben
    der Versionsnummer oben links leuchtet ein grüner Punkt.
 
 **5 · Weitere Geräte**
@@ -188,7 +189,7 @@ speichern**, sicher ist sicher.
    das andere Gerät schicken. Die Einladung beginnt mit `TYDEN1:`.
 2. Auf dem anderen Gerät Týden öffnen (vom Home-Bildschirm, nicht in Safari, sonst
    landen die Daten im falschen Speicher), Zahnrad → **Alle Geräte abgleichen**, die
-   Einladung ins oberste Feld einfügen, **Abgleich einrichten**.
+   Einladungscode einfügen, **Verbinden**. Unter dem Knopf steht danach, ob es geklappt hat.
 
 Die Einladung ist der Schlüssel zu allen Daten. Nur innerhalb der Familie weitergeben.
 
