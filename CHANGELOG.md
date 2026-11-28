@@ -9,6 +9,16 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.10.2 — 28. November 2026
+
+**Neu**
+- Die Sicherung enthält jetzt auch die Wochennotizen: alle Seiten aller Wochen, mit
+  Pencil-Zeichnung und Text. Beim Laden kommen sie zurück; Seiten, die es nur auf dem
+  Gerät gibt, bleiben stehen. Ältere Sicherungen ohne Zeichnungen lassen die
+  vorhandenen Zeichnungen unberührt.
+
+---
+
 ## v0.10.1 — 28. November 2026
 
 **Behoben**
@@ -17,9 +27,6 @@ unter Zahnrad → Daten.
   oder nach dem Löschen der Safari-Daten zurückspielte. Jetzt stehen Rezepte und
   Backrezepte mit in der Datei und kommen beim Laden zurück. Ältere Sicherungen ohne
   Rezepte lassen sich weiter laden; die Rezepte auf dem Gerät bleiben dann, wie sie sind.
-
-**Hinweis**
-- Die Pencil-Zeichnungen und Wochennotizen sind weiterhin nicht in der Sicherung.
 
 ---
 

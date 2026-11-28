@@ -110,8 +110,10 @@ zwischengespeichert. Neue Dateien gehören in die `SHELL`-Liste.
 solange seine Arbeitskopie im Browser liegt. Er muss in der Rezeptkartei
 beziehungsweise im Backen-Reiter auf *Zurücksetzen* tippen. Immer dazusagen.
 
-Sicherung (Zahnrad): `DB` plus `rezepte` (RECIPES) und `backrezepte` (BACKEN) in einer
-Datei. Beim Laden werden die beiden Schlüssel herausgenommen, bevor der Rest in `DB` geht.
+Sicherung (Zahnrad): `DB` plus `rezepte` (RECIPES), `backrezepte` (BACKEN) und
+`zeichnungen` (alle IndexedDB-Seiten, `notizenAlle()` / `notizenEinspielen()` in
+notizen.js) in einer Datei. Beim Laden werden die drei Schlüssel herausgenommen, bevor
+der Rest in `DB` geht.
 
 ## Datenschemata
 
@@ -229,7 +231,7 @@ Fehler nicht auf. Vor dem Ausliefern alle Reiter einmal durchklicken.
 
 ## Stand
 
-Version 0.10.1. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
+Version 0.10.2. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
 66 Gerichte, 23 Backrezepte.
 
 Offen:

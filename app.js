@@ -6,7 +6,7 @@
 
 /* Versionsstand. Bei jeder Änderung hier und in sw.js gleich setzen,
    damit der Offline-Speicher die neue Fassung sicher übernimmt. */
-const VERSION = "0.10.1";
+const VERSION = "0.10.2";
 
 const DAYS = ["Mo","Di","Mi","Do","Fr","Sa","So"];
 const DAYNAME = {Mo:"Montag",Di:"Dienstag",Mi:"Mittwoch",Do:"Donnerstag",Fr:"Freitag",Sa:"Samstag",So:"Sonntag"};
@@ -734,27 +734,36 @@ function start(){
      auf diesem Gerät stehen. Sonst gingen selbst angelegte Rezepte verloren,
      und der Essensplan zeigte auf Gerichte, die es nicht mehr gibt.
      Ältere Sicherungen ohne Rezepte lassen sich weiter laden. */
-  $("#backup").onclick = () => {
-    const daten = Object.assign({}, DB, {rezepte: RECIPES, backrezepte: BACKEN});
+  $("#backup").onclick = async () => {
+    // Zeichnungen liegen in IndexedDB und werden dafür eigens ausgelesen
+    let zeichnungen = {};
+    try { zeichnungen = await notizenAlle(); } catch(e){}
+    const daten = Object.assign({}, DB, {rezepte: RECIPES, backrezepte: BACKEN, zeichnungen: zeichnungen});
     download("tyden-sicherung-" + iso(new Date()) + ".json",
-      JSON.stringify(daten, null, 1), "application/json");
+      JSON.stringify(daten), "application/json");
   };
   $("#restoreBtn").onclick = () => $("#restoreFile").click();
   $("#restoreFile").onchange = ev => {
     const f = ev.target.files[0];
     if (!f) return;
     const r = new FileReader();
-    r.onload = () => {
+    r.onload = async () => {
       try {
         const got = JSON.parse(r.result);
-        const rez = got.rezepte, back = got.backrezepte;
+        const rez = got.rezepte, back = got.backrezepte, zeich = got.zeichnungen;
         delete got.rezepte;
         delete got.backrezepte;
+        delete got.zeichnungen;
         DB = Object.assign(DB, got);
         let mit = "";
         if (Array.isArray(rez) && rez.length){ RECIPES = rez; saveRecipes(); mit = " mit Rezepten"; }
         if (Array.isArray(back) && back.length){ BACKEN = back; saveBacken(); mit = " mit Rezepten"; }
-        save(); renderAll(); toast("Sicherung geladen" + mit);
+        save(); renderAll();
+        if (zeich && Object.keys(zeich).length){
+          await notizenEinspielen(zeich);
+          mit = mit ? mit + " und Zeichnungen" : " mit Zeichnungen";
+        }
+        toast("Sicherung geladen" + mit);
       } catch(e){ toast("Datei konnte nicht gelesen werden"); }
     };
     r.readAsText(f);

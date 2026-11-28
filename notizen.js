@@ -74,6 +74,29 @@ async function dbKeys(){
     rq.onerror = () => resolve([]);
   });
 }
+/* Für die Sicherung: alle Seiten aller Wochen, Striche und Text. */
+async function notizenAlle(){
+  const aus = {};
+  for (const k of await dbKeys()){
+    const v = await dbGet(k);
+    if (v) aus[k] = v;
+  }
+  return aus;
+}
+/* Seiten aus einer Sicherung zurückschreiben. Was es hier zusätzlich gibt,
+   bleibt stehen; gleiche Seiten werden ersetzt. */
+async function notizenEinspielen(seiten){
+  if (!seiten || typeof seiten !== "object") return 0;
+  let n = 0;
+  for (const k of Object.keys(seiten)){
+    await dbPut(k, seiten[k]);
+    n++;
+  }
+  await ladeSeite();
+  await renderNotes();
+  return n;
+}
+
 function savePage(){
   return dbPut(pageKey(), {strokes: strokes, text: seitenText});
 }
