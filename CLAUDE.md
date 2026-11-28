@@ -72,6 +72,15 @@ Skriptreihenfolge in `index.html`:
 `erinnerungen.js`, `tasten.js`, `notizen.js`, `notizen-fest.js`, `claude.js`, `sync.js`,
 dann `start()`. `initSync()` läuft am Ende von `start()` nach dem ersten `renderAll()`.
 
+## Handy
+
+Am Ende von `app.css` zwei Abschnitte: `max-width:600px` (iPhone hoch) und
+`max-height:500px` quer. Das iPad bleibt unberührt. `--head` wird in `kopfHoehe()`
+(app.js) gemessen, nicht fest gesetzt. Querformat lässt sich bei Web-Apps auf iOS nicht
+erzwingen. Der Nutzer nutzt ein iPhone. Prüfen mit Playwright `devices['iPhone 13']`
+und `devices['iPhone 13 landscape']`; dabei `scrollWidth - innerWidth` je Reiter auf 0
+prüfen.
+
 ## Version und Offline-Speicher
 
 `VERSION` oben in `app.js` und `CACHE` in `sw.js` **müssen gleich sein**. Nur wenn
@@ -214,7 +223,7 @@ Fehler nicht auf. Vor dem Ausliefern alle Reiter einmal durchklicken.
 
 ## Stand
 
-Version 0.9.0. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
+Version 0.10.0. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
 66 Gerichte, 23 Backrezepte.
 
 Offen:

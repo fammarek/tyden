@@ -6,7 +6,7 @@
 
 /* Versionsstand. Bei jeder Änderung hier und in sw.js gleich setzen,
    damit der Offline-Speicher die neue Fassung sicher übernimmt. */
-const VERSION = "0.9.0";
+const VERSION = "0.10.0";
 
 const DAYS = ["Mo","Di","Mi","Do","Fr","Sa","So"];
 const DAYNAME = {Mo:"Montag",Di:"Dienstag",Mi:"Mittwoch",Do:"Donnerstag",Fr:"Freitag",Sa:"Samstag",So:"Sonntag"};
@@ -681,6 +681,13 @@ function download(name, text, type){
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 
+/* Der Kopf ist fest oben; der Inhalt beginnt darunter. Seine Höhe hängt von
+   Gerät und Drehung ab, deshalb wird sie gemessen statt fest eingetragen. */
+function kopfHoehe(){
+  const k = $(".site");
+  if (k) document.documentElement.style.setProperty("--head", Math.ceil(k.getBoundingClientRect().height) + "px");
+}
+
 /* ---------- Start ---------- */
 function start(){
   load();
@@ -754,6 +761,10 @@ function start(){
   initPageScroll();
   renderAll();
   initSync();
+  kopfHoehe();
+  window.addEventListener("resize", kopfHoehe);
+  window.addEventListener("orientationchange", () => setTimeout(kopfHoehe, 250));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(kopfHoehe);
 
   // gespeichertes Token weiterverwenden, sonst still ein neues holen
   if (DB.settings.clientId){

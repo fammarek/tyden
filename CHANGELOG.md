@@ -9,6 +9,26 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.10.0 — 28. November 2026
+
+**Neu**
+- Eigene Ansicht fürs iPhone. Die Kopfzeile passt auf den Bildschirm, das Zahnrad ist
+  erreichbar, die Reiter lassen sich seitlich wischen. Die Tage stehen untereinander
+  statt nebeneinander, im Monat sind die Wochentage abgekürzt. In der Einkaufsliste
+  stehen die Rezeptnamen in einer eigenen Zeile unter der Zutat. Knopfreihen sind eine
+  wischbare Zeile. Die große Bildlaufleiste fürs iPad entfällt auf dem Handy.
+- Quer gehalten bleibt alles bedienbar; der Kopf wird dann flacher.
+
+**Geändert**
+- Der Inhalt beginnt jetzt genau unter der Kopfzeile, auch auf dem iPad, weil die App
+  deren Höhe misst statt sie fest anzunehmen.
+
+**Hinweis**
+- Auf dem iPhone die App wie auf dem iPad über Safari → Teilen → Zum Home-Bildschirm
+  anlegen. Drucken gibt es dort nicht, das bleibt beim iPad.
+
+---
+
 ## v0.9.0 — 28. November 2026
 
 **Neu**

@@ -1,4 +1,4 @@
-# Týden · Wochenplan — v0.9.0
+# Týden · Wochenplan — v0.10.0
 
 Ein Wochenplaner fürs iPad: Kalender, Essensplan, Einkaufsliste und ein Notizblock
 für den Apple Pencil. Alles liegt in einer statischen Webseite. Die Daten bleiben
@@ -37,6 +37,13 @@ müssen gleich sein, sonst behält der Offline-Speicher die alte Fassung.
 3. Settings → Pages → Source auf **Deploy from a branch**, Branch `main`, Ordner `/ (root)`.
 4. Nach ein bis zwei Minuten läuft die Seite unter
    `https://<dein-name>.github.io/tyden/`.
+
+### Auf dem iPhone
+
+Genauso: Adresse in Safari öffnen → Teilen → **Zum Home-Bildschirm**. Die App erkennt
+den kleinen Bildschirm und zeigt eine eigene Ansicht, am besten im Hochformat. Damit
+das iPhone dieselben Daten sieht wie das iPad, den Abgleich einrichten (Abschnitt
+*Alle Geräte abgleichen*).
 
 ### Auf dem iPad einrichten
 

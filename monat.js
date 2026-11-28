@@ -186,8 +186,9 @@ function renderMonat(){
         id: e.id, text: e.text, von: e.start, bis: e.end, farbe: e.color, google: true}))
     : [];
 
+  // beide Schreibweisen; welche sichtbar ist, entscheidet die Breite (app.css)
   let html = '<div class="mkopf"><span></span>' +
-    DAYS.map(d => '<span>' + DAYNAME[d] + '</span>').join("") + '</div>';
+    DAYS.map(d => '<span><i class="lang">' + DAYNAME[d] + '</i><i class="kurz">' + d + '</i></span>').join("") + '</div>';
 
   monatWochen().forEach(w => {
     const vonKey = w.tage[0].key, bisKey = w.tage[6].key;

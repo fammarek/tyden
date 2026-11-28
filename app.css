@@ -524,6 +524,8 @@ body.hat-balken .site{padding-right:3.2rem}
   padding:.5rem .6rem .7rem;overflow:hidden}
 .mkopf,.mrow{display:grid;grid-template-columns:2.1rem repeat(7,minmax(0,1fr));gap:0}
 .mkopf{margin-bottom:.25rem}
+.mkopf i{font-style:normal}
+.mkopf .kurz{display:none}
 .mkopf span{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
   padding:.2rem .35rem;text-align:left}
 .mkopf span:nth-child(7),.mkopf span:nth-child(8){color:var(--wine,#6B2D4E)}
@@ -611,3 +613,75 @@ body.hat-balken .site{padding-right:3.2rem}
 .eigen input{flex:1}
 .eigen .btn{flex:0 0 auto;min-width:3rem;font-size:1.1rem;line-height:1}
 .gstatus.warn{background:rgba(155,60,50,.12);border-color:rgba(155,60,50,.45)}
+
+/* ============================================================
+   Handy. Hochformat ist die Hauptansicht; quer bleibt alles bedienbar,
+   nur der Kopf wird flacher. Das iPad ist davon nicht betroffen.
+   Die Kopfhöhe (--head) misst app.js, weil sie hier je nach Breite wechselt.
+   ============================================================ */
+@media (max-width:600px), (max-height:500px) and (orientation:landscape){
+  .pagescroll{display:none!important}
+  body.hat-balken main,body.hat-balken .site{padding-right:max(.7rem, env(safe-area-inset-right))}
+  .site,main{padding-left:max(.7rem, env(safe-area-inset-left));padding-right:max(.7rem, env(safe-area-inset-right))}
+  #openPrint{display:none}
+  .tabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:0;margin-left:-.3rem;margin-right:-.3rem}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;padding:.5rem .75rem}
+  /* Knopfreihen als eine wischbare Zeile statt drei umbrochener */
+  .baracts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%;
+    margin-right:-.7rem;padding-right:.7rem;padding-bottom:.15rem}
+  .baracts::-webkit-scrollbar{display:none}
+  .baracts .btn{flex:none}
+  .bar{gap:.45rem .8rem}
+  .bar h2{font-size:1.25rem}
+  .barcats{flex-basis:100%;order:2}
+  .bar .baracts{order:3}
+}
+
+@media (max-width:600px){
+  .site{grid-template-columns:1fr auto;gap:.25rem .5rem}
+  .brand{grid-row:1;grid-column:1}
+  .headacts{grid-row:1;grid-column:2}
+  .headacts .btn{padding:.35rem .7rem}
+  .weeknav{grid-row:2;grid-column:1/-1;justify-self:stretch;justify-content:space-between}
+  .kw{min-width:0;flex:1}
+  .tabs{grid-row:3}
+  main{padding-top:.8rem}
+
+  /* Tage untereinander statt seitlich wischen */
+  .weekgrid{grid-auto-flow:row;grid-template-columns:1fr;grid-auto-columns:auto;
+    overflow:visible;scroll-snap-type:none;padding-bottom:0}
+  #calGrid .daycol{min-height:0}
+  .daycol .daybody{gap:.35rem}
+
+  /* Einkaufsliste: Rezeptnamen in eigener Zeile unter der Zutat */
+  .sheetbox{padding:.7rem .8rem}
+  .item label{font-size:.98rem;align-items:baseline}
+  .item label .rz{display:block;font-size:.74rem;line-height:1.3;margin-top:.1rem}
+  .item .mini{flex:none}
+  input[type=checkbox]{width:1.55rem;height:1.55rem}
+
+  .backsplit{grid-template-columns:minmax(0,1fr)}
+
+  /* Monat: Wochentage abgekürzt, sonst laufen sie ineinander */
+  .mkopf .lang{display:none}
+  .mkopf .kurz{display:inline}
+
+  /* Tage kompakter, damit der Essensplan nicht so weit unten steht */
+  .dayhead{padding:.4rem .6rem}
+  .daybody{padding:.4rem .5rem}
+  .daynote{min-height:2rem}
+}
+
+@media (max-height:500px) and (orientation:landscape){
+  .site{grid-template-columns:auto 1fr auto;padding-top:max(.3rem, env(safe-area-inset-top));gap:.1rem .8rem}
+  .brand b{font-size:1.1rem}
+  .kw b{font-size:1rem}
+  .kw .lbl{display:none}
+  .tab{padding:.35rem .7rem}
+  main{padding-top:.6rem}
+  .weekgrid{grid-auto-columns:42vw}
+  #calGrid .daycol{min-height:0}
+  .mkopf .lang{display:none}
+  .mkopf .kurz{display:inline}
+}
