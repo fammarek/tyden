@@ -9,6 +9,15 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.7.3 — 28. November 2026
+
+**Neu**
+- Jede Position auf der Einkaufsliste nennt in Klammern die Rezepte, aus denen sie
+  stammt: "Zwiebel (Gulasch, Linsensuppe)". Das gilt für die Wochenliste und die
+  Backliste, in der App, im Ausdruck, beim Teilen und beim Versand an To Do.
+
+---
+
 ## v0.7.2 — 8. November 2026
 
 **Behoben**

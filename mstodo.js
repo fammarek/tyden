@@ -234,7 +234,7 @@ function msTitelDerWoche(){
   const titel = [];
   Object.keys(GRP).forEach(g => {
     buildList().filter(i => i.g === g && !i.pantry && !w.checked[i.key])
-      .forEach(i => titel.push(i.n + " — " + posText(i, port)));
+      .forEach(i => titel.push(nameText(i) + " — " + posText(i, port)));
   });
   extras(w).filter(x => !w.checked["x:" + x.id]).forEach(x => titel.push(x.text));
   return titel;
@@ -244,7 +244,7 @@ function msTitelBacken(){
   const titel = [];
   Object.keys(GRP).forEach(g => {
     bakeList().filter(i => i.g === g && !i.pantry && !b.checked[i.key])
-      .forEach(i => titel.push(i.n + " — " + posText(i, 4)));
+      .forEach(i => titel.push(nameText(i) + " — " + posText(i, 4)));
   });
   (b.extra || []).filter(x => !b.checked["x:" + x.id]).forEach(x => titel.push(x.text));
   return titel;

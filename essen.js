@@ -196,7 +196,7 @@ function besserName(neu, alt){
   if (neu.length !== alt.length) return neu.length < alt.length;
   return neu.localeCompare(alt, "de") < 0;
 }
-function addZut(sum, z, mult){
+function addZut(sum, z, mult, rezept){
   const t = zerlege(z[0]);
   const n = t.anzeige;
   if (!n) return;
@@ -205,8 +205,9 @@ function addZut(sum, z, mult){
   if (t.mass && !u) u = t.mass;      // "3 Knoblauchzehen" wird zu "Knoblauch, 3 Zehen"
   const key = t.key;
   const inf = unitInfo(u);
-  if (!sum[key]) sum[key] = {key:key, n:n, g:g, u:{}, pantry:true, klein:true};
+  if (!sum[key]) sum[key] = {key:key, n:n, g:g, u:{}, r:[], pantry:true, klein:true};
   const it = sum[key];
+  if (rezept && it.r.indexOf(rezept) < 0) it.r.push(rezept);
   if (besserName(n, it.n)) it.n = n;
   if (it.g === "s" && g !== "s") it.g = g;
   it.u[inf.b] = (it.u[inf.b] || 0) + a * inf.f * (mult || 1);
@@ -219,6 +220,13 @@ function fmtEinheit(v, u){
   if (u === "ml" && v >= 1000) return fmtAmount(v / 1000) + " l";
   if (!u) return fmtAmount(v) + "×";
   return fmtAmount(v) + " " + u;
+}
+/* Name einer Position mit den Rezepten, aus denen sie stammt:
+   "Zwiebel (Gulasch, Linsensuppe)". */
+function rezKlammer(it){ return it.r && it.r.length ? " (" + it.r.join(", ") + ")" : ""; }
+function nameText(it){ return it.n + rezKlammer(it); }
+function nameHtml(it){
+  return esc(it.n) + (it.r && it.r.length ? ' <small class="rz">' + esc(rezKlammer(it).trim()) + '</small>' : "");
 }
 /* Menge einer Position, über alle Einheiten hinweg. port skaliert von 4 hoch. */
 function posText(it, port){
@@ -524,7 +532,7 @@ function buildList(){
   Object.values(w.days).concat(Object.values(w.days2 || {})).forEach(id => {
     const r = byId(id);
     if (!r) return;
-    r.zut.forEach(z => addZut(sum, z, 1));
+    r.zut.forEach(z => addZut(sum, z, 1, r.name));
   });
   const buy = w.buy || {};
   Object.values(sum).forEach(i => { if (buy[i.key]) i.pantry = false; });
@@ -587,7 +595,7 @@ function renderShop(){
       const on = !!w.checked[i.key], id = "ck_" + g + n;
       return '<div class="item' + (on ? " done" : "") + '">' +
         '<input type="checkbox" id="' + id + '" data-k="' + esc(i.key) + '"' + (on ? " checked" : "") + '>' +
-        '<label for="' + id + '"><span>' + esc(i.n) + '</span><b>' + posText(i, port) + '</b></label>' +
+        '<label for="' + id + '"><span>' + nameHtml(i) + '</span><b>' + posText(i, port) + '</b></label>' +
         '<button class="mini" data-pantry="' + esc(i.n) + '">Vorrat</button></div>';
     }).join("") + '</div>';
   }).join("");
@@ -596,7 +604,7 @@ function renderShop(){
     html += '<details class="vorrat"><summary>' + vorrat.length +
       ' Positionen aus dem Vorrat — nicht auf der Liste</summary>' +
       vorrat.map(i => '<div class="item pantry"><span class="dotm"></span>' +
-        '<label><span>' + esc(i.n) + '</span><b>' + posText(i, port) + '</b></label>' +
+        '<label><span>' + nameHtml(i) + '</span><b>' + posText(i, port) + '</b></label>' +
         '<button class="mini" data-buy="' + esc(i.key) + '">kaufen</button></div>').join("") +
       '</details>';
   }
@@ -646,7 +654,7 @@ function listText(){
   Object.keys(GRP).forEach(g => {
     const it = items.filter(i => i.g === g);
     if (!it.length) return;
-    t += "\n*" + GRP[g] + "*\n" + it.map(i => "• " + i.n + " — " + posText(i, port)).join("\n") + "\n";
+    t += "\n*" + GRP[g] + "*\n" + it.map(i => "• " + nameText(i) + " — " + posText(i, port)).join("\n") + "\n";
   });
   if (eigene.length) t += "\n*Zusätzlich*\n" + eigene.map(x => "• " + x.text).join("\n") + "\n";
   const plan = DAYS.filter(d => w.days[d] || w.free[d] || w.days2[d] || w.free2[d]).map(d => {
@@ -839,7 +847,7 @@ function printEinkauf(){
     const it = kauf.filter(i => i.g === g);
     if (!it.length) return "";
     return '<div class="pgrp"><h4>' + GRP[g] + '</h4>' + it.map(i =>
-      '<div class="pi"><span class="pbox"></span><span>' + esc(i.n) + '</span><b>' +
+      '<div class="pi"><span class="pbox"></span><span>' + nameHtml(i) + '</span><b>' +
       posText(i, port) + '</b></div>').join("") + '</div>';
   }).join("");
   const offeneExtras = extras(w).filter(x => !w.checked["x:" + x.id]);

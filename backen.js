@@ -443,7 +443,7 @@ function renderBacken(){
    die ausschließlich in Prisen und Löffeln vorkommen — Salz, Gewürze, Wasser. */
 function bakeList(){
   const b = backState(), sum = {};
-  bakeSel().forEach(r => r.zut.forEach(z => addZut(sum, z, b.sel[r.id] || 1)));
+  bakeSel().forEach(r => r.zut.forEach(z => addZut(sum, z, b.sel[r.id] || 1, r.name)));
   Object.values(sum).forEach(i => {
     i.pantry = (i.pantry && (i.klein || /^wasser$/i.test(i.n))) || !!b.have[i.key];
     if (b.buy[i.key]) i.pantry = false;
@@ -467,7 +467,7 @@ function renderBakeShop(){
       const on = !!b.checked[i.key], id = "bk_" + g + n;
       return '<div class="item' + (on ? " done" : "") + '">' +
         '<input type="checkbox" id="' + id + '" data-k="' + esc(i.key) + '"' + (on ? " checked" : "") + '>' +
-        '<label for="' + id + '"><span>' + esc(i.n) + '</span><b>' + posText(i, 4) + '</b></label>' +
+        '<label for="' + id + '"><span>' + nameHtml(i) + '</span><b>' + posText(i, 4) + '</b></label>' +
         '<button class="mini" data-bpantry="' + esc(i.n) + '" data-bkey="' + esc(i.key) + '">Vorrat</button></div>';
     }).join("") + '</div>';
   }).join("");
@@ -476,7 +476,7 @@ function renderBakeShop(){
     html += '<details class="vorrat"><summary>' + vorrat.length +
       ' Positionen aus dem Vorrat — nicht auf der Liste</summary>' +
       vorrat.map(i => '<div class="item pantry"><span class="dotm"></span>' +
-        '<label><span>' + esc(i.n) + '</span><b>' + posText(i, 4) + '</b></label>' +
+        '<label><span>' + nameHtml(i) + '</span><b>' + posText(i, 4) + '</b></label>' +
         '<button class="mini" data-bbuy="' + esc(i.key) + '">kaufen</button></div>').join("") +
       '</details>';
   }
@@ -532,7 +532,7 @@ function bakeText(){
   Object.keys(GRP).forEach(g => {
     const it = items.filter(i => i.g === g);
     if (!it.length) return;
-    t += "\n*" + GRP[g] + "*\n" + it.map(i => "• " + i.n + " — " + posText(i, 4)).join("\n") + "\n";
+    t += "\n*" + GRP[g] + "*\n" + it.map(i => "• " + nameText(i) + " — " + posText(i, 4)).join("\n") + "\n";
   });
   if (eigene.length) t += "\n*Zusätzlich*\n" + eigene.map(x => "• " + x.text).join("\n") + "\n";
   t += "\n*Rezepte*\n" + sel.map(r => "• " + r.name +
@@ -671,7 +671,7 @@ function printBacken(){
     const it = kauf.filter(i => i.g === g);
     if (!it.length) return "";
     return '<div class="pgrp"><h4>' + GRP[g] + '</h4>' + it.map(i =>
-      '<div class="pi"><span class="pbox"></span><span>' + esc(i.n) + '</span><b>' +
+      '<div class="pi"><span class="pbox"></span><span>' + nameHtml(i) + '</span><b>' +
       posText(i, 4) + '</b></div>').join("") + '</div>';
   }).join("");
   const offeneExtras = (b.extra || []).filter(x => !b.checked["x:" + x.id]);
