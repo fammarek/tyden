@@ -199,6 +199,33 @@ function holePfad(o, pfad){
   return x;
 }
 
+/* Zusammenführen beim ersten Abgleich eines Geräts. Listen mit Kennung
+   (Notizen-Punkte, Vorhaben, Seiten) werden vereinigt, andere Listen behält
+   die längere Fassung; bei Einzelwerten gewinnt Firebase, außer dort ist
+   nichts eingetragen. */
+function leerWert(v){
+  return v === undefined || v === null || v === "" ||
+    (Array.isArray(v) && !v.length) || (istObjekt(v) && !Object.keys(v).length);
+}
+function erstesMischen(r, l){
+  if (leerWert(r)) return leerWert(l) ? r : l;
+  if (leerWert(l)) return r;
+  if (Array.isArray(r) && Array.isArray(l)){
+    const mitId = x => x && typeof x === "object" && x.id !== undefined;
+    if (r.every(mitId) && l.every(mitId)){
+      const ids = new Set(r.map(x => x.id));
+      return r.concat(l.filter(x => !ids.has(x.id)));
+    }
+    return r.length >= l.length ? r : l;
+  }
+  if (istObjekt(r) && istObjekt(l)){
+    const o = {};
+    Object.keys(Object.assign({}, l, r)).forEach(k => { o[k] = erstesMischen(r[k], l[k]); });
+    return o;
+  }
+  return r;
+}
+
 /* Firestore kennt keine Listen in Listen (die Zutaten sind solche).
    Listen gehen deshalb als Text hinaus und kommen als Liste zurück. */
 function kodieren(v){
@@ -292,9 +319,12 @@ function syncEmpfangen(snap){
     const lokal = alleLokal[id];
     const basis = syncBasis[id];
     let ergebnis;
-    if (erstmals || basis === undefined || lokal === undefined){
-      // Beim allerersten Abgleich gibt Firebase den Stand vor: das Gerät,
-      // das zuerst verbunden war, hat die Daten der Familie.
+    if (erstmals || basis === undefined){
+      // Erster Abgleich dieses Geräts: zusammenführen, nichts Vorhandenes
+      // durch Leeres ersetzen. Sonst löscht ein fast leeres Handy, das sich
+      // zuerst verbindet, die Daten auf dem iPad.
+      ergebnis = lokal === undefined ? remote : erstesMischen(remote, lokal);
+    } else if (lokal === undefined){
       ergebnis = remote;
     } else {
       // übernehmen, was sich in Firebase geändert hat; lokale Änderungen bleiben obenauf

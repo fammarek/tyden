@@ -184,7 +184,8 @@ durchgehen. Wasser steht nie auf einer Liste.
   Arbeitskopie existiert). Abbildung in `syncDokumente()` und `syncUebernehmen()`.
 - Drei-Wege-Abgleich je Feldpfad gegen `tyden.sync.basis`; Listen sind Blätter.
   Lokale Änderungen gewinnen bei Überschneidung. Beim allerersten Abgleich eines
-  Geräts gewinnt Firebase.
+  Geräts wird mit `erstesMischen()` vereinigt (nichts Vorhandenes durch Leeres ersetzen,
+  Listen mit `id` vereinigen), damit ein leeres Handy das iPad nicht überschreibt.
 - Firestore verbietet Listen in Listen (Zutaten). Alle Listen gehen deshalb als
   `{__liste: "<JSON>"}` hinaus und werden beim Empfang zurückgewandelt.
 - `save()`, `saveRecipes()` und `saveBacken()` rufen `syncAnstossen()` auf
@@ -253,7 +254,7 @@ Fehler nicht auf. Vor dem Ausliefern alle Reiter einmal durchklicken.
 
 ## Stand
 
-Version 0.12.0. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
+Version 0.12.1. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
 73 Gerichte, 35 Backrezepte.
 
 Offen:

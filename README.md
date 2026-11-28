@@ -1,4 +1,4 @@
-# Týden · Wochenplan — v0.12.0
+# Týden · Wochenplan — v0.12.1
 
 Ein Wochenplaner fürs iPad: Kalender, Essensplan, Einkaufsliste und ein Notizblock
 für den Apple Pencil. Alles liegt in einer statischen Webseite. Die Daten bleiben
@@ -136,9 +136,9 @@ auch da. Die Pencil-Zeichnungen und die Wochennotizen bleiben auf dem jeweiligen
 Kostenlos: Für einen Haushalt reicht der Gratistarif von Firebase (Spark) bei Weitem,
 eine Kreditkarte ist nicht nötig.
 
-**Wichtig vorab:** Das erste Gerät, das sich verbindet, gibt den Stand vor. Also mit
-dem iPad anfangen, auf dem die Daten liegen. Vorher unter Zahnrad → **Sicherung
-speichern**, sicher ist sicher.
+**Vorab:** Beim ersten Verbinden führt jedes Gerät seine Daten mit denen in Firebase
+zusammen; nichts Vorhandenes wird durch Leeres ersetzt. Die Reihenfolge der Geräte ist
+damit egal. Vorher trotzdem unter Zahnrad → **Sicherung speichern**.
 
 **1 · Projekt anlegen**
 

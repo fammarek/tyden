@@ -9,6 +9,17 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.12.1 — 28. November 2026
+
+**Behoben**
+- Beim ersten Abgleich eines Geräts gewann bisher, was schon in Firebase lag. Hätte sich
+  ein fast leeres iPhone zuerst verbunden, hätte das iPad danach dessen leeren Stand
+  übernommen. Jetzt werden beim ersten Abgleich die Daten zusammengeführt: Vorhandenes
+  wird nie durch Leeres ersetzt, Notizen-Punkte, Vorhaben und Seiten beider Geräte
+  bleiben erhalten. Die Reihenfolge, in der sich die Geräte verbinden, ist damit egal.
+
+---
+
 ## v0.12.0 — 28. November 2026
 
 **Geändert**
