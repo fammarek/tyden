@@ -169,7 +169,10 @@ durchgehen. Wasser steht nie auf einer Liste.
   (700 ms gesammelt). Beim Empfang wird mit `saveLokal()` ohne Anstoß gespeichert.
 - Neu gezeichnet wird nicht, solange ein Eingabefeld außerhalb eines Dialogs den Fokus
   hat; das wird beim Verlassen nachgeholt.
-- SDK: Firebase compat 10.12.2 von gstatic, erst beim Verbinden nachgeladen.
+- SDK: Firebase compat 10.12.2 von gstatic, erst beim Verbinden nachgeladen. In der
+  Cloud-Sitzung ist gstatic gesperrt; für echte Tests `npm pack firebase@10.12.2` und
+  die Anfragen per `page.route` aus dem Paket beantworten. Wegen der Schlüssel-
+  beschränkung klappt ein echter Test nur mit Referer `https://fammarek.github.io/`.
 - Tests: `window.firebase` vor dem Laden durch eine Attrappe ersetzen (compat-API mit
   `collection().doc().collection()`, `onSnapshot`, `set`, `update` mit `FieldPath`).
 - Falle: Übernommene Objekte immer kopieren. Teilen sich DB und Basis ein Objekt,
@@ -231,7 +234,10 @@ Offen:
   `false`. Danach wäre der Kartensatz neu zu drucken.
 - Ohne Rezept: Flammkuchen (TM6), Lachsburger, Bratwurstcarbonara. Karotten-
   Kartoffelsuppe bleibt absichtlich ohne.
-- Abgleich über Firebase ist gebaut (0.9.0), beim Nutzer noch einzurichten.
+- Abgleich über Firebase ist eingerichtet: eigenes Projekt im privaten Google-Konto des
+  Nutzers, Firestore in europe-west3, Regeln wie in README.md, API-Schlüssel auf
+  `https://fammarek.github.io/*` und Firestore beschränkt. Die Einladung (mit Code) hat
+  nur der Nutzer; nie ins Repository.
   Zeichnungen und Wochennotizen sind bewusst noch nicht dabei.
 - Für die Einkaufsliste ist Apple Erinnerungen der bevorzugte Weg (seit 0.8.0).
 - Microsoft To Do ist gebaut, aber beim Nutzer noch nicht in Betrieb: Sein privates
