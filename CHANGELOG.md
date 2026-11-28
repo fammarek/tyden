@@ -9,6 +9,20 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.10.1 — 28. November 2026
+
+**Behoben**
+- Die Sicherung enthielt keine Rezepte. Selbst angelegte oder bearbeitete Gerichte und
+  Backrezepte gingen damit verloren, wenn man die Sicherung auf einem anderen Gerät
+  oder nach dem Löschen der Safari-Daten zurückspielte. Jetzt stehen Rezepte und
+  Backrezepte mit in der Datei und kommen beim Laden zurück. Ältere Sicherungen ohne
+  Rezepte lassen sich weiter laden; die Rezepte auf dem Gerät bleiben dann, wie sie sind.
+
+**Hinweis**
+- Die Pencil-Zeichnungen und Wochennotizen sind weiterhin nicht in der Sicherung.
+
+---
+
 ## v0.10.0 — 28. November 2026
 
 **Neu**

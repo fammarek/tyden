@@ -6,7 +6,7 @@
 
 /* Versionsstand. Bei jeder Änderung hier und in sw.js gleich setzen,
    damit der Offline-Speicher die neue Fassung sicher übernimmt. */
-const VERSION = "0.10.0";
+const VERSION = "0.10.1";
 
 const DAYS = ["Mo","Di","Mi","Do","Fr","Sa","So"];
 const DAYNAME = {Mo:"Montag",Di:"Dienstag",Mi:"Mittwoch",Do:"Donnerstag",Fr:"Freitag",Sa:"Samstag",So:"Sonntag"};
@@ -730,8 +730,15 @@ function start(){
   $("#gConnect").onclick = gConnect;
   $("#gDisconnect").onclick = gDisconnect;
 
-  $("#backup").onclick = () => download("tyden-sicherung-" + iso(new Date()) + ".json",
-    JSON.stringify(DB, null, 1), "application/json");
+  /* Die Sicherung enthält neben DB auch die Rezepte und Backrezepte, wie sie
+     auf diesem Gerät stehen. Sonst gingen selbst angelegte Rezepte verloren,
+     und der Essensplan zeigte auf Gerichte, die es nicht mehr gibt.
+     Ältere Sicherungen ohne Rezepte lassen sich weiter laden. */
+  $("#backup").onclick = () => {
+    const daten = Object.assign({}, DB, {rezepte: RECIPES, backrezepte: BACKEN});
+    download("tyden-sicherung-" + iso(new Date()) + ".json",
+      JSON.stringify(daten, null, 1), "application/json");
+  };
   $("#restoreBtn").onclick = () => $("#restoreFile").click();
   $("#restoreFile").onchange = ev => {
     const f = ev.target.files[0];
@@ -739,11 +746,19 @@ function start(){
     const r = new FileReader();
     r.onload = () => {
       try {
-        DB = Object.assign(DB, JSON.parse(r.result));
-        save(); renderAll(); toast("Sicherung geladen");
+        const got = JSON.parse(r.result);
+        const rez = got.rezepte, back = got.backrezepte;
+        delete got.rezepte;
+        delete got.backrezepte;
+        DB = Object.assign(DB, got);
+        let mit = "";
+        if (Array.isArray(rez) && rez.length){ RECIPES = rez; saveRecipes(); mit = " mit Rezepten"; }
+        if (Array.isArray(back) && back.length){ BACKEN = back; saveBacken(); mit = " mit Rezepten"; }
+        save(); renderAll(); toast("Sicherung geladen" + mit);
       } catch(e){ toast("Datei konnte nicht gelesen werden"); }
     };
     r.readAsText(f);
+    ev.target.value = "";   // dieselbe Datei später noch einmal wählbar
   };
 
   $$("[data-close]").forEach(b => b.onclick = e => e.target.closest("dialog").close());

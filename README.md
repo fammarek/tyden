@@ -1,4 +1,4 @@
-# Týden · Wochenplan — v0.10.0
+# Týden · Wochenplan — v0.10.1
 
 Ein Wochenplaner fürs iPad: Kalender, Essensplan, Einkaufsliste und ein Notizblock
 für den Apple Pencil. Alles liegt in einer statischen Webseite. Die Daten bleiben
@@ -120,8 +120,9 @@ A7-Rezeptkarten und die A3-Tafel.
 ## Daten und Sicherung
 
 Plan, Notizen und Rezepte liegen im Speicher des Browsers, Zeichnungen in IndexedDB.
-Unter Zahnrad → **Sicherung speichern** bekommst du alles als JSON; *Sicherung laden*
-spielt es zurück. Wer Safari-Daten löscht, löscht auch die App-Daten — vor so etwas
+Unter Zahnrad → **Sicherung speichern** bekommst du alles als JSON, einschließlich
+aller Rezepte und Backrezepte; *Sicherung laden* spielt es zurück. Die Zeichnungen
+sind nicht dabei. Wer Safari-Daten löscht, löscht auch die App-Daten — vor so etwas
 also sichern.
 
 ## Alle Geräte abgleichen (Firebase)
