@@ -22,9 +22,10 @@ Apple Pencil. Tschechische Bezüge sind gewollt (Name, Gerichte, Sonderzeichen).
 - Seite: `https://fammarek.github.io/tyden/`
 - Repository: `https://github.com/fammarek/tyden`, **öffentlich**
 - Veröffentlicht über GitHub Pages aus dem Hauptzweig, Wurzelverzeichnis
-- Der Nutzer lädt die Dateien von Hand über die GitHub-Oberfläche hoch. Er ist kein
-  Entwickler: Änderungen immer als vollständige Dateien liefern, nie als Patch oder
-  Diff, und dazusagen, welche Dateien ersetzt werden müssen.
+- **Änderungen direkt auf `main` pushen, ohne Pull Request.** Das hat der Nutzer
+  ausdrücklich so festgelegt. GitHub Pages veröffentlicht danach von selbst.
+- Der Nutzer ist kein Entwickler. Erklärungen ohne Fachjargon, und dazusagen, was er
+  auf dem iPad tun muss (etwa *Zurücksetzen* in der Rezeptkartei).
 
 ## Harte Regeln
 
