@@ -36,9 +36,6 @@ Apple Pencil. Tschechische Bezüge sind gewollt (Name, Gerichte, Sonderzeichen).
   auf den Kalender zugreifen.
 - Autorisierte JavaScript-Herkunft bei Google: genau `https://fammarek.github.io`,
   ohne Pfad, ohne Schrägstrich am Ende.
-- Umleitungs-URI bei Microsoft: genau `https://fammarek.github.io/tyden/`,
-  Plattform *Single-Page-Anwendung*. Anmeldung über OAuth mit PKCE, kein
-  Geheimschlüssel.
 - **Kein Bauschritt.** Reines HTML, CSS und JavaScript ohne Module, ohne Bündler,
   ohne npm. Skripte werden in `index.html` in fester Reihenfolge geladen und teilen
   sich den globalen Namensraum.
@@ -57,21 +54,18 @@ Apple Pencil. Tschechische Bezüge sind gewollt (Name, Gerichte, Sonderzeichen).
 | `notizen.js` | Wochennotizblock: Zeichenfläche für den Pencil, Textebene, Seiten |
 | `notizen-fest.js` | Dauerhafte Notizen: Seiten, Punkte, Unterpunkte |
 | `claude.js` | Anthropic-Anbindung: Rezept aus Foto oder Link, Vorschläge, Notizen abschreiben |
-| `mstodo.js` | Microsoft To Do über Graph, Anmeldung mit PKCE |
 | `sync.js` | Abgleich über Firebase Firestore, feldweise Drei-Wege-Zusammenführung |
-| `erinnerungen.js` | Apple Erinnerungen über den Kurzbefehl `shortcuts://run-shortcut` |
 | `tasten.js` | Sonderzeichenleiste über der Tastatur, standardmäßig aus |
 | `app.css` | Gestaltung inklusive Jahreszeiten-Farben und Druckbereich |
 | `sw.js` | Service Worker, Netz zuerst mit Zwischenspeicher als Rückfall |
 | `manifest.webmanifest`, `icon-*.png` | Web-App vom Home-Bildschirm |
 | `datenschutz.html` | Pflichtseite für die Google-Veröffentlichung |
 | `CHANGELOG.md` | Versionsgeschichte, wird bei jeder Änderung fortgeschrieben |
-| `README.md` | Einrichtung von GitHub Pages, Google, Claude und Microsoft To Do |
+| `README.md` | Einrichtung von GitHub Pages, Google, Claude, Firebase und GitHub-Token |
 
 Skriptreihenfolge in `index.html`:
-`rezepte.js`, `app.js`, `essen.js`, `backen.js`, `monat.js`, `mstodo.js`,
-`erinnerungen.js`, `tasten.js`, `notizen.js`, `notizen-fest.js`, `claude.js`, `sync.js`,
-dann `start()`. `initSync()` läuft am Ende von `start()` nach dem ersten `renderAll()`.
+`rezepte.js`, `app.js`, `essen.js`, `backen.js`, `monat.js`, `tasten.js`, `notizen.js`, `notizen-fest.js`, `claude.js`, `sync.js`,
+`github.js`, dann `start()`. `initSync()` läuft am Ende von `start()` nach dem ersten `renderAll()`.
 
 ## Handy
 
@@ -90,7 +84,7 @@ Bei jeder ausgelieferten Änderung beide hochzählen und `CHANGELOG.md` ergänze
 
 Der Service Worker arbeitet nach dem Muster *Netz zuerst, Zwischenspeicher als
 Rückfall*, mit `updateViaCache: "none"` und Selbstneuladen bei `controllerchange`.
-Fremde Hosts (Google, Anthropic, Microsoft, jina) werden durchgereicht, nie
+Fremde Hosts (Google, Anthropic, Firebase, GitHub, jina) werden durchgereicht, nie
 zwischengespeichert. Neue Dateien gehören in die `SHELL`-Liste.
 
 ## Datenablage
@@ -101,7 +95,7 @@ zwischengespeichert. Neue Dateien gehören in die `SHELL`-Liste.
 | `tyden.recipes.v1` | Arbeitskopie von `REZEPTE`; hat Vorrang vor der Datei |
 | `tyden.backen.v1` | Arbeitskopie von `BACKEN_BASE`; hat Vorrang vor der Datei |
 | `tyden.events.v1` | Zwischenspeicher der Google-Termine samt Stand |
-| `tyden.gtoken`, `tyden.ms` | Zugänge Google und Microsoft |
+| `tyden.gtoken` | Zugang Google |
 | `tyden.sync` | Firebase-Konfiguration und Familien-Code |
 | `tyden.sync.basis` | Zuletzt gemeinsamer Stand je Firestore-Dokument |
 | `tyden.anthropic.key`, `tyden.anthropic.model` | Claude-Zugang |
@@ -217,14 +211,6 @@ durchgehen. Wasser steht nie auf einer Liste.
   `anthropic-dangerous-direct-browser-access`. Bilder werden vorher auf 1568 Pixel
   lange Kante gebracht und als JPEG geschickt. Abgeschnittene Antworten werden erkannt
   und einmal mit mehr Platz wiederholt.
-- **Microsoft To Do** über Graph. Je Versand eine Liste „Einkauf KW xx"
-  beziehungsweise „Backen KW xx"; vorhandene Aufgaben werden nicht doppelt angelegt.
-  Microsoft gibt Web-Apps einen Zugang nur für 24 Stunden.
-- **Apple Erinnerungen** über einen Kurzbefehl, den der Nutzer selbst baut (Anleitung
-  in README.md). Die App öffnet `shortcuts://run-shortcut?name=…&input=text&text=…`,
-  eine Position pro Zeile, dieselben Titel wie bei To Do. Kein `x-success`: das würde
-  in Safari statt in der Home-Bildschirm-App landen. Name des Kurzbefehls in
-  `DB.settings.erKurzbefehl`, fürs Backen optional `erKurzbefehlBacken`.
 
 ## Testen
 
@@ -254,7 +240,7 @@ Fehler nicht auf. Vor dem Ausliefern alle Reiter einmal durchklicken.
 
 ## Stand
 
-Version 0.12.1. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
+Version 0.13.0. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
 73 Gerichte, 35 Backrezepte.
 
 Offen:
@@ -267,10 +253,8 @@ Offen:
   `https://fammarek.github.io/*` und Firestore beschränkt. Die Einladung (mit Code) hat
   nur der Nutzer; nie ins Repository.
   Zeichnungen und Wochennotizen sind bewusst noch nicht dabei.
-- Für die Einkaufsliste ist Apple Erinnerungen der bevorzugte Weg (seit 0.8.0).
-- Microsoft To Do ist gebaut, aber beim Nutzer noch nicht in Betrieb: Sein privates
-  Microsoft-Konto hat kein Verzeichnis, deshalb kommt er nicht ins Azure-Portal. Er
-  wollte dafür ein kostenloses Azure-Konto anlegen.
+- Microsoft To Do und Apple Erinnerungen wurden in 0.13.0 auf Wunsch des Nutzers
+  entfernt. Teilen, Kopieren, WhatsApp und der Abgleich decken das ab.
 - Die Sonderzeichenleiste ist standardmäßig aus; er möchte die normale iOS-Tastatur.
 
 ## Fallen, die schon zugeschnappt sind

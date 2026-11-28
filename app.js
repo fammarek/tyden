@@ -6,7 +6,7 @@
 
 /* Versionsstand. Bei jeder Änderung hier und in sw.js gleich setzen,
    damit der Offline-Speicher die neue Fassung sicher übernimmt. */
-const VERSION = "0.12.1";
+const VERSION = "0.13.0";
 
 const DAYS = ["Mo","Di","Mi","Do","Fr","Sa","So"];
 const DAYNAME = {Mo:"Montag",Di:"Dienstag",Mi:"Mittwoch",Do:"Donnerstag",Fr:"Freitag",Sa:"Samstag",So:"Sonntag"};
@@ -55,8 +55,11 @@ function load(){
       if (!DB.notes) DB.notes = {};
       if (!Array.isArray(DB.pantry)) DB.pantry = DEFAULT_PANTRY.slice();
       if (!DB.backen || typeof DB.backen !== "object") DB.backen = {sel:{}, checked:{}, buy:{}};
+      // Reste der entfernten Anbindungen an Microsoft To Do und Apple Erinnerungen
+      ["msClientId","msListId","msProWoche","erKurzbefehl","erKurzbefehlBacken"].forEach(k => delete DB.settings[k]);
     }
   } catch(e){ memOnly = true; }
+  try { ["tyden.ms","tyden.ms.v","tyden.ms.s"].forEach(k => localStorage.removeItem(k)); } catch(e){}
   evCacheLesen();
 }
 function save(){
@@ -691,8 +694,6 @@ function kopfHoehe(){
 /* ---------- Start ---------- */
 function start(){
   load();
-  // Rückkehr von der Microsoft-Anmeldung: braucht die Einstellungen, also nach load()
-  if (typeof msRueckkehr === "function") msRueckkehr().catch(() => {});
   applySeason();
 
   const vTag = $("#version");
@@ -776,8 +777,6 @@ function start(){
   initEssen();
   initBacken();
   initMonat();
-  initMsTodo();
-  initErinnerungen();
   initTasten();
   initPad();
   initTodos();

@@ -539,8 +539,8 @@ function buildList(){
   Object.values(sum).forEach(i => { if (buy[i.key]) i.pantry = false; });
   return Object.values(sum).sort((x, y) => x.n.localeCompare(y.n, "de"));
 }
-/* Über das Teilen-Blatt des iPads: landet in Erinnerungen, Notizen, Mail,
-   Microsoft To Do und allem anderen, was Text annimmt. */
+/* Über das Teilen-Blatt des iPads: landet in Notizen, Mail, Nachrichten
+   und allem anderen, was Text annimmt. */
 function teileListe(titel, text){
   if (!text){ toast("Nichts offen zum Teilen"); return; }
   if (navigator.share){

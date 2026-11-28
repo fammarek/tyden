@@ -9,6 +9,20 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.13.0 — 28. November 2026
+
+**Geändert**
+- Die Knöpfe "An Erinnerungen" und "An To Do" sind weg, ebenso ihre Einstellungen.
+  Mit dem Abgleich sehen alle Geräte die Einkaufsliste ohnehin direkt; zum Weitergeben
+  bleiben WhatsApp, Teilen und Kopieren. Gespeicherte Microsoft-Zugänge räumt die App
+  beim Start von selbst weg.
+
+**Hinweis**
+- Den Kurzbefehl "Tyden Einkauf" in der Kurzbefehle-App und, falls angelegt, die
+  Anwendung im Azure-Portal kannst du löschen; sie werden nicht mehr gebraucht.
+
+---
+
 ## v0.12.1 — 28. November 2026
 
 **Behoben**

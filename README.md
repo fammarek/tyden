@@ -1,4 +1,4 @@
-# Týden · Wochenplan — v0.12.1
+# Týden · Wochenplan — v0.13.0
 
 Ein Wochenplaner fürs iPad: Kalender, Essensplan, Einkaufsliste und ein Notizblock
 für den Apple Pencil. Alles liegt in einer statischen Webseite. Die Daten bleiben
@@ -17,7 +17,6 @@ auf dem Gerät, auf Wunsch gleichen alle Geräte der Familie über Firebase ab.
 | `tasten.js` | Sonderzeichenleiste über der Tastatur |
 | `notizen.js` | Zeichenfläche für den Pencil |
 | `notizen-fest.js` | Dauerhafte Notizen mit Seiten und Unterpunkten |
-| `erinnerungen.js` | Einkaufsliste an Apple Erinnerungen über einen Kurzbefehl |
 | `sync.js` | Abgleich aller Geräte über Google Firebase |
 | `github.js` | Rezepte vom Gerät ins Repository schreiben |
 | `claude.js` | Rezept aus Foto oder Link, Vorschläge aus dem Vorrat |
@@ -202,7 +201,7 @@ Die Einladung ist der Schlüssel zu allen Daten. Nur innerhalb der Familie weite
 - Rezepte werden erst geteilt, sobald auf einem Gerät eines bearbeitet wurde. Ab dann
   gilt die geteilte Fassung für alle; eine neue `rezepte.js` kommt über
   *Zurücksetzen* in der Rezeptkartei an.
-- Google-Kalender, Kurzbefehl und Microsoft-Zugang bleiben je Gerät eingestellt.
+- Die Verbindung zum Google Kalender bleibt je Gerät eingestellt.
 - Der Punkt oben links: grün verbunden, rot gestört (Grund unter Zahnrad), kein Punkt
   heißt nicht eingerichtet.
 
@@ -226,80 +225,3 @@ Einmalig einen Token anlegen, der nur dieses Repository beschreiben darf:
 
 Der Token liegt nur im Browser dieses Geräts und wird nicht abgeglichen. Läuft er ab,
 meldet die App das; dann auf GitHub einen neuen erzeugen.
-
-## Apple Erinnerungen einrichten
-
-Der Knopf **An Erinnerungen** bei beiden Einkaufslisten schickt alles Offene an
-einen Kurzbefehl auf dem iPad, der daraus einzelne Erinnerungen macht. Kein Konto,
-keine Anmeldung, nichts läuft ab. Teilt ihr die Erinnerungsliste in der Familie,
-sehen alle die Einkäufe auf ihren iPhones.
-
-**Einmalig vorbereiten**
-
-1. In der App **Erinnerungen** eine Liste **Einkauf** anlegen (oder eine vorhandene nehmen).
-   Zum Teilen mit der Familie: Liste antippen → *…* → *Liste teilen*.
-
-**Den Kurzbefehl bauen** — App **Kurzbefehle** öffnen, oben **+** tippen.
-Die Aktionen findest du jeweils über das Suchfeld unten („Aktion suchen“).
-Englische Namen in Klammern, falls das iPad auf Englisch steht.
-
-1. Oben auf den Namen tippen → **Umbenennen** → `Tyden Einkauf`.
-2. Aktion **Text teilen** (*Split Text*) hinzufügen. Als Eingabe
-   **Kurzbefehl-Eingabe** wählen, teilen nach **Zeilenumbrüche**.
-   Danach unter dem Info-Symbol (i) prüfen, dass der Kurzbefehl **Text** als
-   Eingabe annimmt.
-3. Aktion **Erinnerungen suchen** (*Find Reminders*): Filter hinzufügen
-   **Liste ist Einkauf** und **Ist erledigt ist falsch**.
-4. Aktion **Text kombinieren** (*Combine Text*) mit den gefundenen Erinnerungen,
-   kombinieren mit **Zeilenumbrüche**. Das braucht es nur, damit nichts doppelt
-   angelegt wird.
-5. Aktion **Mit jedem wiederholen** (*Repeat with Each*) und als Liste
-   **Geteilter Text** aus Schritt 2 wählen. Innerhalb der Wiederholung:
-   - Aktion **Wenn** (*If*): **Kombinierter Text** · **enthält** · **Wiederholungsobjekt**.
-   - Im Teil **Sonst** (*Otherwise*) die Aktion **Neue Erinnerung hinzufügen**
-     (*Add New Reminder*): Titel **Wiederholungsobjekt**, Liste **Einkauf**.
-   - Den Teil zwischen *Wenn* und *Sonst* leer lassen.
-6. Fertig. Beim ersten Lauf fragt iOS, ob der Kurzbefehl auf Erinnerungen zugreifen
-   darf — **Immer erlauben**.
-
-**In Týden**: Zahnrad → Apple Erinnerungen. Steht dort nichts, wird
-`Tyden Einkauf` benutzt. Wer einen anderen Namen gewählt hat, trägt ihn hier genau
-so ein. Wer die Backzutaten in eine eigene Liste haben will, baut den Kurzbefehl ein
-zweites Mal mit anderer Liste und trägt seinen Namen im Feld fürs Backen ein.
-
-Nach dem Senden steht die Kurzbefehle-App vorn; mit einem Wisch zurück zu Týden.
-Jede Zeile wird eine Erinnerung, etwa „Zwiebel (Gulasch, Linsensuppe) — 3×“.
-
-## Microsoft To Do einrichten
-
-Damit die Einkaufsliste als einzelne Aufgaben in To Do landet, braucht es einmalig
-eine Anwendung im Azure-Portal. Kostenlos, ein privates Microsoft-Konto genügt.
-
-1. <https://entra.microsoft.com> öffnen und mit dem Konto anmelden, mit dem du
-   Microsoft To Do nutzt.
-2. Links **Anwendungen → App-Registrierungen**, dann oben **Neue Registrierung**.
-3. **Name**: `Tyden` (frei wählbar).
-4. **Unterstützte Kontotypen**: *Konten in einem beliebigen Organisationsverzeichnis
-   und persönliche Microsoft-Konten*. Mit einem privaten Konto geht sonst nichts.
-5. **Umleitungs-URI**: Plattform **Single-Page-Anwendung (SPA)** wählen und genau die
-   Adresse eintragen, die in der App unter Zahnrad → Microsoft To Do steht, also
-   `https://fammarek.github.io/tyden/`. Mit Schrägstrich am Ende, ohne `index.html`.
-6. **Registrieren** klicken. Auf der Übersichtsseite steht die
-   **Anwendungs-ID (Client)** — diese Zeichenfolge in der App unter Zahnrad →
-   Microsoft To Do eintragen.
-7. Links **API-Berechtigungen → Berechtigung hinzufügen → Microsoft Graph →
-   Delegierte Berechtigungen**, dort `Tasks.ReadWrite` suchen und hinzufügen.
-   Eine Administratorzustimmung ist für ein privates Konto nicht nötig.
-8. In der App auf **Mit Microsoft verbinden**. Danach legt jeder Versand eine eigene
-   Liste an, benannt nach der Kalenderwoche: `Einkauf KW 46`, beim Backen
-   `Backen KW 46`. Gibt es die Liste schon, wird sie weiterbenutzt. Wer lieber alles in
-   einer festen Liste sammelt, nimmt den Haken heraus und wählt die Liste selbst.
-
-Danach steht bei beiden Einkaufslisten der Knopf **An To Do**. Gesendet wird, was
-offen ist; jede Position wird eine eigene Aufgabe, die Menge steht hinter dem Namen.
-Was schon in der Liste steht, wird nicht doppelt angelegt.
-
-Microsoft gibt Web-Anwendungen einen Zugang nur für 24 Stunden. Danach fragt die App
-beim Senden wieder nach der Anmeldung — ein Klick, kein neues Einrichten. Ein
-Geheimschlüssel wird nirgends gebraucht und darf auch nicht angelegt werden; die
-Anmeldung läuft über PKCE.

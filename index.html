@@ -99,8 +99,6 @@
       <div class="barcats" id="shopStats"></div>
       <div class="baracts">
         <button class="btn" id="waShare">An WhatsApp</button>
-        <button class="btn ghost" id="shopErinnerung">An Erinnerungen</button>
-        <button class="btn ghost" id="shopTodo">An To Do</button>
         <button class="btn ghost" id="shopTeilen">Teilen</button>
         <button class="btn ghost" id="copyList">Kopieren</button>
         <button class="btn ghost" id="editPantry">Vorrat</button>
@@ -117,8 +115,6 @@
       <div class="barcats" id="bakeStats"></div>
       <div class="baracts">
         <button class="btn" id="bakeShare">An WhatsApp</button>
-        <button class="btn ghost" id="bakeErinnerung">An Erinnerungen</button>
-        <button class="btn ghost" id="bakeTodo">An To Do</button>
         <button class="btn ghost" id="bakeTeilen">Teilen</button>
         <button class="btn ghost" id="bakeCopy">Kopieren</button>
         <button class="btn ghost" id="bakeResetChecks">Haken zurücksetzen</button>
@@ -477,43 +473,6 @@
     </div>
     <div class="baracts"><button class="btn" id="ghPush">Rezepte jetzt ins Repository</button></div>
     <hr>
-    <h3>Apple Erinnerungen</h3>
-    <p class="hint">Der Knopf <b>An Erinnerungen</b> bei den Einkaufslisten startet einen
-      Kurzbefehl, der jede offene Position als eigene Erinnerung anlegt. Ohne Konto und
-      ohne Anmeldung. Den Kurzbefehl richtest du einmal in der App <b>Kurzbefehle</b> ein,
-      Schritt für Schritt beschrieben in <b>README.md</b>.</p>
-    <div class="field">
-      <label class="lbl">Name des Kurzbefehls</label>
-      <input id="erKurzbefehl" autocapitalize="off" autocorrect="off">
-    </div>
-    <div class="field">
-      <label class="lbl">Eigener Kurzbefehl fürs Backen (leer lassen = derselbe)</label>
-      <input id="erKurzbefehlBacken" autocapitalize="off" autocorrect="off">
-    </div>
-    <p class="hint">Der Name muss genau so geschrieben sein wie in der Kurzbefehle-App,
-      Groß- und Kleinschreibung eingeschlossen.</p>
-    <hr>
-    <h3>Microsoft To Do</h3>
-    <div id="msStatus" class="gstatus"></div>
-    <div class="field">
-      <label class="lbl">Anwendungs-ID (Client-ID) aus Azure</label>
-      <input id="msClientId" placeholder="00000000-0000-0000-0000-000000000000">
-    </div>
-    <p class="hint">Umleitungs-URI, genau so in Azure eintragen (Plattform <b>Single-Page-Anwendung</b>):
-      <br><b id="msRedirect"></b></p>
-    <div class="baracts">
-      <button class="btn" id="msConnect">Mit Microsoft verbinden</button>
-      <button class="btn ghost" id="msTrennen">Trennen</button>
-    </div>
-    <label class="chk"><input type="checkbox" id="msProWoche" checked>
-      Für jeden Versand eine eigene Liste „Einkauf KW xx“</label>
-    <div id="msListen"></div>
-    <p class="hint">Die Einrichtung steht Schritt für Schritt in <b>README.md</b>.
-      Microsoft gibt Web-Apps einen Zugang nur für 24 Stunden; danach fragt die App
-      beim Senden wieder nach der Anmeldung. Gesendet wird, was offen ist — jede
-      Position als eigene Aufgabe, Abgehaktes bleibt hier. Ohne den Haken oben wandert
-      alles in eine feste Liste, die du selbst wählst.</p>
-    <hr>
     <h3>Tastatur</h3>
     <label class="chk"><input type="checkbox" id="setZeichen"> Leiste mit Sonderzeichen einblenden</label>
     <p class="hint">Normalerweise aus. Welche Tastatur das iPad zeigt und ob es den Globus zum
@@ -551,8 +510,6 @@
 <script src="essen.js"></script>
 <script src="backen.js"></script>
 <script src="monat.js"></script>
-<script src="mstodo.js"></script>
-<script src="erinnerungen.js"></script>
 <script src="tasten.js"></script>
 <script src="notizen.js"></script>
 <script src="notizen-fest.js"></script>
