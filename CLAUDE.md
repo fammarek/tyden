@@ -1,0 +1,209 @@
+# Týden — Übergabe für Claude Code
+
+Diese Datei beschreibt das Projekt so, dass eine neue Sitzung ohne Vorgeschichte
+weiterarbeiten kann. Claude Code liest sie beim Start automatisch, wenn sie im
+Wurzelverzeichnis des Repositorys liegt.
+
+## Worum es geht
+
+Ein Haushalts-Wochenplaner für ein iPad, bestehend aus zwei Teilen:
+
+1. **Papier**: A3-Wandtafel quer und A7-Rezeptkarten, erzeugt mit reportlab aus
+   derselben Rezeptdatei. Name: *Zdravé meníčko*, Untertitel *týdenní jídelníček*.
+   Die Erzeugerskripte liegen nicht im Repository, nur die fertigen PDFs beim Nutzer.
+2. **Web-App „Týden"**: dieses Repository. Läuft als Web-App vom Home-Bildschirm,
+   offlinefähig, alle Daten lokal im Browser.
+
+Benutzer ist eine vierköpfige Familie in Stuttgart; Bedienung auf Deutsch, teils mit
+Apple Pencil. Tschechische Bezüge sind gewollt (Name, Gerichte, Sonderzeichen).
+
+## Wo es läuft
+
+- Seite: `https://fammarek.github.io/tyden/`
+- Repository: `https://github.com/fammarek/tyden`, **öffentlich**
+- Veröffentlicht über GitHub Pages aus dem Hauptzweig, Wurzelverzeichnis
+- Der Nutzer lädt die Dateien von Hand über die GitHub-Oberfläche hoch. Er ist kein
+  Entwickler: Änderungen immer als vollständige Dateien liefern, nie als Patch oder
+  Diff, und dazusagen, welche Dateien ersetzt werden müssen.
+
+## Harte Regeln
+
+- **Keine Geheimnisse ins Repository.** Das Repository ist öffentlich. API-Schlüssel
+  und Client-IDs trägt der Nutzer in der App ein, gespeichert wird nur im
+  `localStorage` seines Geräts.
+- **Google nur lesend.** Scope ausschließlich `calendar.readonly`. Niemals schreibend
+  auf den Kalender zugreifen.
+- Autorisierte JavaScript-Herkunft bei Google: genau `https://fammarek.github.io`,
+  ohne Pfad, ohne Schrägstrich am Ende.
+- Umleitungs-URI bei Microsoft: genau `https://fammarek.github.io/tyden/`,
+  Plattform *Single-Page-Anwendung*. Anmeldung über OAuth mit PKCE, kein
+  Geheimschlüssel.
+- **Kein Bauschritt.** Reines HTML, CSS und JavaScript ohne Module, ohne Bündler,
+  ohne npm. Skripte werden in `index.html` in fester Reihenfolge geladen und teilen
+  sich den globalen Namensraum.
+
+## Dateien
+
+| Datei | Inhalt |
+|---|---|
+| `index.html` | Gerüst: Kopfzeile, Reiter, Abschnitte, alle Dialoge, Skriptreihenfolge |
+| `app.js` | Version, Speicher, Kalenderwochen-Logik, Google-Anbindung, Reiter, Drucken, `start()` |
+| `essen.js` | Essensplan, Würfel, Rezeptkartei, Einkaufsliste, Zutaten-Zusammenfassung, Vorrat |
+| `rezepte.js` | `window.REZEPTE`, 66 Gerichte |
+| `backen.js` | `BACKEN_BASE` mit 23 Backrezepten, Backen-Reiter, eigener Einkaufszettel |
+| `monat.js` | Monatsansicht, Vorhaben als Balken, Feiertage Baden-Württemberg |
+| `notizen.js` | Wochennotizblock: Zeichenfläche für den Pencil, Textebene, Seiten |
+| `notizen-fest.js` | Dauerhafte Notizen: Seiten, Punkte, Unterpunkte |
+| `claude.js` | Anthropic-Anbindung: Rezept aus Foto oder Link, Vorschläge, Notizen abschreiben |
+| `mstodo.js` | Microsoft To Do über Graph, Anmeldung mit PKCE |
+| `tasten.js` | Sonderzeichenleiste über der Tastatur, standardmäßig aus |
+| `app.css` | Gestaltung inklusive Jahreszeiten-Farben und Druckbereich |
+| `sw.js` | Service Worker, Netz zuerst mit Zwischenspeicher als Rückfall |
+| `manifest.webmanifest`, `icon-*.png` | Web-App vom Home-Bildschirm |
+| `datenschutz.html` | Pflichtseite für die Google-Veröffentlichung |
+| `CHANGELOG.md` | Versionsgeschichte, wird bei jeder Änderung fortgeschrieben |
+| `README.md` | Einrichtung von GitHub Pages, Google, Claude und Microsoft To Do |
+
+Skriptreihenfolge in `index.html`:
+`rezepte.js`, `app.js`, `essen.js`, `backen.js`, `monat.js`, `mstodo.js`,
+`notizen.js`, `notizen-fest.js`, `claude.js`, `tasten.js`, dann `start()`.
+
+## Version und Offline-Speicher
+
+`VERSION` oben in `app.js` und `CACHE` in `sw.js` **müssen gleich sein**. Nur wenn
+sich der Name in `sw.js` ändert, wirft der Offline-Speicher die alte Fassung weg.
+Bei jeder ausgelieferten Änderung beide hochzählen und `CHANGELOG.md` ergänzen.
+
+Der Service Worker arbeitet nach dem Muster *Netz zuerst, Zwischenspeicher als
+Rückfall*, mit `updateViaCache: "none"` und Selbstneuladen bei `controllerchange`.
+Fremde Hosts (Google, Anthropic, Microsoft, jina) werden durchgereicht, nie
+zwischengespeichert. Neue Dateien gehören in die `SHELL`-Liste.
+
+## Datenablage
+
+| Schlüssel | Inhalt |
+|---|---|
+| `tyden.v1` | `DB`: Wochen, Notizen, Einstellungen, Vorrat, Todos, Vorhaben, Backen-Auswahl |
+| `tyden.recipes.v1` | Arbeitskopie von `REZEPTE`; hat Vorrang vor der Datei |
+| `tyden.backen.v1` | Arbeitskopie von `BACKEN_BASE`; hat Vorrang vor der Datei |
+| `tyden.events.v1` | Zwischenspeicher der Google-Termine samt Stand |
+| `tyden.gtoken`, `tyden.ms` | Zugänge Google und Microsoft |
+| `tyden.anthropic.key`, `tyden.anthropic.model` | Claude-Zugang |
+| IndexedDB `tyden-notes`, Store `pages` | Pencil-Striche, Schlüssel `"<KW>#<Seite>"` |
+
+**Wichtig:** Ändert man `rezepte.js` oder `backen.js`, sieht der Nutzer davon nichts,
+solange seine Arbeitskopie im Browser liegt. Er muss in der Rezeptkartei
+beziehungsweise im Backen-Reiter auf *Zurücksetzen* tippen. Immer dazusagen.
+
+## Datenschemata
+
+```js
+// Gericht in rezepte.js
+{id, name, cat, win, time, kh, ok, sub, todo?,
+ zut: [[Name, Menge, Einheit, Warengruppe], …], steps: […], tipp}
+// cat: fleisch|fisch|veg|suppe|pfanne|ofen|salat|sonstiges
+// win: alle|we   (we = nur Samstag und Sonntag)
+// ok:  vom Nutzer geprüft
+
+// Backrezept in backen.js
+{id, name, cat, time, ergebnis, sub, zut, steps, tipp}
+// cat: plaetzchen|kuchen|brot
+
+// Vorhaben im Monat (DB.vorhaben)
+{id, text, von, bis, farbe, done, ts}     // von/bis als "JJJJ-MM-TT"
+
+// Zutat
+[Name, Menge, Einheit, Warengruppe]
+// Warengruppe: g Obst&Gemüse | f Fleisch&Fisch | m Kühlregal | v Vorrat | s Sonstiges
+// Einheit: "" (Stück), g, kg, ml, l, EL, TL, Stange, Bund, Kopf, Zweige,
+//          Blatt, cm, Prise, Messerspitze, Päckchen, Dose
+```
+
+Namensregel für Zutaten: **Grundwort zuerst, Zusatz nach Komma** — „Zwiebel, rot",
+nicht „rote Zwiebel". Gleiche Dinge immer gleich benennen, sonst laufen sie auf der
+Einkaufsliste getrennt.
+
+## Einkaufsliste
+
+`zerlege()` in `essen.js` bringt Zutatennamen auf einen gemeinsamen Schlüssel:
+Einzahl und Mehrzahl, vorangestellte Eigenschaften („gemahlene Mandeln" ist
+„Mandeln, gemahlen"), Maßwörter im Namen („Knoblauchzehen" wird Knoblauch mit der
+Einheit Zehen) und Synonyme (Möhre/Karotte, Porree/Lauch). `addZut()` zählt zusammen,
+kg und g sowie l und ml auf eine Basis. Was sich nicht umrechnen lässt, steht
+nebeneinander: „10 g + 2 EL".
+
+Vorratslogik: Grundnahrungsmittel aus `DB.pantry` fallen von der Liste, frische
+Kräuter nie. Beim Backen gilt sie enger — dort bleibt nur im Vorrat, was
+ausschließlich in Prisen und Löffeln vorkommt, weil Mehl und Butter kiloweise
+durchgehen. Wasser steht nie auf einer Liste.
+
+## Externe Dienste
+
+- **Google Kalender**, nur lesend, über Google Identity Services. Termine werden auf
+  Vorrat geladen (fünf Wochen zurück, acht nach vorn) und zwischengespeichert, damit
+  die Woche auch ohne gültigen Zugang vollständig dasteht. Stille Erneuerung zehn
+  Minuten vor Ablauf; scheitert sie, bleibt der alte Stand stehen und eine Zeile über
+  dem Kalender nennt ihn.
+- **Anthropic**, direkt aus dem Browser mit dem Schlüssel des Nutzers und dem Kopf
+  `anthropic-dangerous-direct-browser-access`. Bilder werden vorher auf 1568 Pixel
+  lange Kante gebracht und als JPEG geschickt. Abgeschnittene Antworten werden erkannt
+  und einmal mit mehr Platz wiederholt.
+- **Microsoft To Do** über Graph. Je Versand eine Liste „Einkauf KW xx"
+  beziehungsweise „Backen KW xx"; vorhandene Aufgaben werden nicht doppelt angelegt.
+  Microsoft gibt Web-Apps einen Zugang nur für 24 Stunden.
+
+## Testen
+
+Keine Testsuite. Geprüft wird mit Playwright gegen einen lokalen Server:
+
+```bash
+cd tyden && python3 -m http.server 8099 &
+node test.cjs      # CommonJS: const { chromium } = require('playwright');
+```
+
+Bewährt hat sich: Zustand über `page.evaluate` direkt in den `localStorage` schreiben,
+dann `renderAll()` aufrufen; fremde Dienste mit einem gestellten `window.fetch`
+nachbilden; Druckbilder über `page.pdf` ansehen. Auf `pageerror` hören, sonst fallen
+Fehler nicht auf. Vor dem Ausliefern alle Reiter einmal durchklicken.
+
+## Schreibweise
+
+- Oberfläche, Kommentare und Changelog auf Deutsch, in ganzen Sätzen, sachlich.
+  Kommentare erklären das Warum, nicht das Was.
+- Bezeichner gemischt: englische Fachwörter sind in Ordnung, Fachliches heißt deutsch
+  (`vorhaben`, `backState`, `zerlege`, `renderShop`).
+- Zwei Leerzeichen Einrückung, doppelte Anführungszeichen, Semikolon am Zeilenende.
+- Deutsche typografische Anführungszeichen „so" nur in Texten, **nie** in
+  JavaScript-Zeichenketten — das hat schon einmal eine Datei zerschossen.
+- `CHANGELOG.md` nach Version gegliedert, Abschnitte *Neu*, *Geändert*, *Behoben*,
+  *Hinweis*. Jede Zeile beschreibt die Wirkung für den Nutzer, nicht den Code.
+
+## Stand
+
+Version 0.7.3. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
+66 Gerichte, 23 Backrezepte.
+
+Offen:
+- Der Nutzer hat die 66 Rezepte noch nicht durchgesehen; `ok` steht fast überall auf
+  `false`. Danach wäre der Kartensatz neu zu drucken.
+- Ohne Rezept: Flammkuchen (TM6), Lachsburger, Bratwurstcarbonara. Karotten-
+  Kartoffelsuppe bleibt absichtlich ohne.
+- Microsoft To Do ist gebaut, aber beim Nutzer noch nicht in Betrieb: Sein privates
+  Microsoft-Konto hat kein Verzeichnis, deshalb kommt er nicht ins Azure-Portal. Er
+  wollte dafür ein kostenloses Azure-Konto anlegen.
+- Die Sonderzeichenleiste ist standardmäßig aus; er möchte die normale iOS-Tastatur.
+
+## Fallen, die schon zugeschnappt sind
+
+- Globales `input, select, textarea { -webkit-appearance: none }` macht Kontrollkästchen
+  unsichtbar. Deshalb `input:not([type=checkbox])` und ein eigenes Kästchen.
+- Im Druck überstimmt `.pi span { flex: 1 }` die Breite der Kästchen. `.pi .pbox` muss
+  danach stehen.
+- `grid-row: 1 / -1` greift nur bei ausdrücklich gesetzten Zeilen. Die Monatszeilen
+  setzen `grid-template-rows` deshalb inline.
+- Ein offener `<dialog>` mit `showModal()` legt alles außerhalb still. Elemente, die
+  trotzdem anklickbar sein sollen, müssen in den Dialog verschoben werden.
+- Tagesnotizen speichern verzögert, Tests brauchen danach eine Wartezeit.
+- `capture="environment"` an einem Dateifeld erzwingt die Kamera und verhindert die
+  Mediathek. Nicht wieder einbauen.
+- Playwright als ES-Modul einzubinden scheitert; Testskripte als `.cjs` schreiben.
