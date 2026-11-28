@@ -1,8 +1,8 @@
-# Týden · Wochenplan — v0.8.0
+# Týden · Wochenplan — v0.9.0
 
 Ein Wochenplaner fürs iPad: Kalender, Essensplan, Einkaufsliste und ein Notizblock
-für den Apple Pencil. Alles liegt in einer statischen Webseite, die Daten bleiben
-auf dem Gerät.
+für den Apple Pencil. Alles liegt in einer statischen Webseite. Die Daten bleiben
+auf dem Gerät, auf Wunsch gleichen alle Geräte der Familie über Firebase ab.
 
 ## Dateien
 
@@ -18,6 +18,7 @@ auf dem Gerät.
 | `notizen.js` | Zeichenfläche für den Pencil |
 | `notizen-fest.js` | Dauerhafte Notizen mit Seiten und Unterpunkten |
 | `erinnerungen.js` | Einkaufsliste an Apple Erinnerungen über einen Kurzbefehl |
+| `sync.js` | Abgleich aller Geräte über Google Firebase |
 | `claude.js` | Rezept aus Foto oder Link, Vorschläge aus dem Vorrat |
 | `rezepte.js` | **Die Rezepte.** Einzige Quelle für App und Kartendruck |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | Offline-Betrieb und Homescreen-Symbol |
@@ -115,6 +116,85 @@ Plan, Notizen und Rezepte liegen im Speicher des Browsers, Zeichnungen in Indexe
 Unter Zahnrad → **Sicherung speichern** bekommst du alles als JSON; *Sicherung laden*
 spielt es zurück. Wer Safari-Daten löscht, löscht auch die App-Daten — vor so etwas
 also sichern.
+
+## Alle Geräte abgleichen (Firebase)
+
+Damit alle Geräte der Familie denselben Stand sehen — Essensplan, Einkaufs- und
+Backliste mit Haken, eigene Punkte, Vorrat, Rezepte, Vorhaben, Tagesnotizen und
+Notizen. Hakt jemand im Laden am iPhone etwas ab, ist der Haken auf dem iPad sofort
+auch da. Die Pencil-Zeichnungen und die Wochennotizen bleiben auf dem jeweiligen Gerät.
+
+Kostenlos: Für einen Haushalt reicht der Gratistarif von Firebase (Spark) bei Weitem,
+eine Kreditkarte ist nicht nötig.
+
+**Wichtig vorab:** Das erste Gerät, das sich verbindet, gibt den Stand vor. Also mit
+dem iPad anfangen, auf dem die Daten liegen. Vorher unter Zahnrad → **Sicherung
+speichern**, sicher ist sicher.
+
+**1 · Projekt anlegen**
+
+1. <https://console.firebase.google.com> öffnen, mit dem Google-Konto anmelden.
+2. **Projekt erstellen** (bzw. *Projekt hinzufügen*), Name `tyden`.
+   Google Analytics ausschalten, wird nicht gebraucht.
+
+**2 · Web-App registrieren**
+
+1. In der Projektübersicht auf das Symbol **</>** (*Web*) tippen.
+2. Spitzname `Týden`, Firebase Hosting **nicht** anhaken, **App registrieren**.
+3. Es erscheint ein Code-Schnipsel mit `const firebaseConfig = { apiKey: ... }`.
+   Den ganzen Schnipsel kopieren. (Später wiederzufinden unter Zahnrad oben links →
+   *Projekteinstellungen* → unten bei *Meine Apps*.)
+
+**3 · Datenbank anlegen**
+
+1. Links unter *Build* bzw. *Erstellen* → **Firestore Database** → **Datenbank erstellen**.
+2. Standort `europe-west3 (Frankfurt)`, dann **Im Produktionsmodus starten**.
+3. Oben den Reiter **Regeln** öffnen, alles darin löschen und durch das hier ersetzen:
+
+   ```
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       match /familien/{code}/daten/{doc} {
+         allow read, write: if code.size() >= 20;
+       }
+     }
+   }
+   ```
+
+   Dann **Veröffentlichen**. Die Regel erlaubt den Zugriff nur, wenn man den genauen
+   Familien-Code kennt; eine Liste aller Codes gibt Firebase nicht heraus.
+
+**4 · In Týden einrichten**
+
+1. Auf dem ersten iPad: Zahnrad → **Alle Geräte abgleichen**.
+2. Den Schnipsel ins Feld *Firebase-Konfiguration* einfügen. Das Feld *Familien-Code*
+   leer lassen, dann erzeugt die App einen sicheren.
+3. **Abgleich einrichten**. Nach ein paar Sekunden steht dort „Verbunden“, und neben
+   der Versionsnummer oben links leuchtet ein grüner Punkt.
+
+**5 · Weitere Geräte**
+
+1. Auf dem ersten iPad: **Einladung weitergeben** und per Nachricht oder AirDrop an
+   das andere Gerät schicken. Die Einladung beginnt mit `TYDEN1:`.
+2. Auf dem anderen Gerät Týden öffnen (vom Home-Bildschirm, nicht in Safari, sonst
+   landen die Daten im falschen Speicher), Zahnrad → **Alle Geräte abgleichen**, die
+   Einladung ins oberste Feld einfügen, **Abgleich einrichten**.
+
+Die Einladung ist der Schlüssel zu allen Daten. Nur innerhalb der Familie weitergeben.
+
+**Gut zu wissen**
+
+- Ohne Netz arbeitet jedes Gerät normal weiter und gleicht ab, sobald es wieder online ist.
+- Haken, Gerichte und Einträge werden einzeln abgeglichen; zwei Leute können
+  gleichzeitig verschiedene Dinge abhaken. Bei Listen als Ganzes (Vorrat, Vorhaben,
+  Notizen-Punkte) und im selben Notizfeld gewinnt, wer zuletzt speichert.
+- Rezepte werden erst geteilt, sobald auf einem Gerät eines bearbeitet wurde. Ab dann
+  gilt die geteilte Fassung für alle; eine neue `rezepte.js` kommt über
+  *Zurücksetzen* in der Rezeptkartei an.
+- Google-Kalender, Kurzbefehl und Microsoft-Zugang bleiben je Gerät eingestellt.
+- Der Punkt oben links: grün verbunden, rot gestört (Grund unter Zahnrad), kein Punkt
+  heißt nicht eingerichtet.
 
 ## Apple Erinnerungen einrichten
 

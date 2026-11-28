@@ -6,7 +6,7 @@
 
 /* Versionsstand. Bei jeder Änderung hier und in sw.js gleich setzen,
    damit der Offline-Speicher die neue Fassung sicher übernimmt. */
-const VERSION = "0.8.0";
+const VERSION = "0.9.0";
 
 const DAYS = ["Mo","Di","Mi","Do","Fr","Sa","So"];
 const DAYNAME = {Mo:"Montag",Di:"Dienstag",Mi:"Mittwoch",Do:"Donnerstag",Fr:"Freitag",Sa:"Samstag",So:"Sonntag"};
@@ -64,6 +64,7 @@ function save(){
   catch(e){
     if (!memOnly){ memOnly = true; toast("Speichern im Browser blockiert — bitte Sicherung nutzen"); }
   }
+  if (typeof syncAnstossen === "function") syncAnstossen();
 }
 function week(k){
   if (!DB.weeks[k]) DB.weeks[k] = {days:{}, free:{}, days2:{}, free2:{}, checked:{}, buy:{}};
@@ -752,6 +753,7 @@ function start(){
   initClaude();
   initPageScroll();
   renderAll();
+  initSync();
 
   // gespeichertes Token weiterverwenden, sonst still ein neues holen
   if (DB.settings.clientId){

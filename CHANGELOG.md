@@ -9,6 +9,25 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.9.0 — 28. November 2026
+
+**Neu**
+- Alle Geräte der Familie sehen denselben Stand: Essensplan, Einkaufs- und Backliste
+  mit Haken, eigene Punkte, Vorrat, Rezepte, Vorhaben, Tagesnotizen und Notizen. Hakt
+  jemand im Laden etwas ab, ist der Haken auf den anderen Geräten sofort auch da. Der
+  Abgleich läuft über ein eigenes, kostenloses Google-Firebase-Projekt; die Einrichtung
+  steht in README.md. Weitere Geräte kommen über eine Einladung dazu, die man per
+  Nachricht oder AirDrop weitergibt.
+- Ein Punkt neben der Versionsnummer zeigt den Abgleich: grün verbunden, rot gestört.
+
+**Hinweis**
+- Die Pencil-Zeichnungen und die Wochennotizen bleiben vorerst auf dem jeweiligen Gerät.
+- Das erste Gerät, das sich verbindet, gibt den Stand vor. Vorher eine Sicherung speichern.
+- Ohne eingerichteten Abgleich ändert sich nichts, die Daten bleiben wie bisher nur auf
+  dem Gerät.
+
+---
+
 ## v0.8.0 — 28. November 2026
 
 **Neu**

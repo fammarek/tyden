@@ -57,6 +57,7 @@ Apple Pencil. Tschechische Bezüge sind gewollt (Name, Gerichte, Sonderzeichen).
 | `notizen-fest.js` | Dauerhafte Notizen: Seiten, Punkte, Unterpunkte |
 | `claude.js` | Anthropic-Anbindung: Rezept aus Foto oder Link, Vorschläge, Notizen abschreiben |
 | `mstodo.js` | Microsoft To Do über Graph, Anmeldung mit PKCE |
+| `sync.js` | Abgleich über Firebase Firestore, feldweise Drei-Wege-Zusammenführung |
 | `erinnerungen.js` | Apple Erinnerungen über den Kurzbefehl `shortcuts://run-shortcut` |
 | `tasten.js` | Sonderzeichenleiste über der Tastatur, standardmäßig aus |
 | `app.css` | Gestaltung inklusive Jahreszeiten-Farben und Druckbereich |
@@ -68,7 +69,8 @@ Apple Pencil. Tschechische Bezüge sind gewollt (Name, Gerichte, Sonderzeichen).
 
 Skriptreihenfolge in `index.html`:
 `rezepte.js`, `app.js`, `essen.js`, `backen.js`, `monat.js`, `mstodo.js`,
-`erinnerungen.js`, `tasten.js`, `notizen.js`, `notizen-fest.js`, `claude.js`, dann `start()`.
+`erinnerungen.js`, `tasten.js`, `notizen.js`, `notizen-fest.js`, `claude.js`, `sync.js`,
+dann `start()`. `initSync()` läuft am Ende von `start()` nach dem ersten `renderAll()`.
 
 ## Version und Offline-Speicher
 
@@ -90,6 +92,8 @@ zwischengespeichert. Neue Dateien gehören in die `SHELL`-Liste.
 | `tyden.backen.v1` | Arbeitskopie von `BACKEN_BASE`; hat Vorrang vor der Datei |
 | `tyden.events.v1` | Zwischenspeicher der Google-Termine samt Stand |
 | `tyden.gtoken`, `tyden.ms` | Zugänge Google und Microsoft |
+| `tyden.sync` | Firebase-Konfiguration und Familien-Code |
+| `tyden.sync.basis` | Zuletzt gemeinsamer Stand je Firestore-Dokument |
 | `tyden.anthropic.key`, `tyden.anthropic.model` | Claude-Zugang |
 | IndexedDB `tyden-notes`, Store `pages` | Pencil-Striche, Schlüssel `"<KW>#<Seite>"` |
 
@@ -139,6 +143,29 @@ Kräuter nie. Beim Backen gilt sie enger — dort bleibt nur im Vorrat, was
 ausschließlich in Prisen und Löffeln vorkommt, weil Mehl und Butter kiloweise
 durchgehen. Wasser steht nie auf einer Liste.
 
+## Abgleich (sync.js)
+
+- Firestore-Pfad `familien/<Familien-Code>/daten/<Dokument>`. Regeln erlauben Lesen und
+  Schreiben nur bei Codelänge ab 20; Auflisten von `familien` ist nicht erlaubt.
+  Keine Firebase-Anmeldung, der Code ist der Schlüssel.
+- Dokumente: `woche_<KW-Schlüssel>`, `notizen`, `vorrat`, `vorhaben`, `todos`, `backen`,
+  `einstellungen` (nur `port`, `lock`), `rezepte` und `backrezepte` (nur wenn lokal eine
+  Arbeitskopie existiert). Abbildung in `syncDokumente()` und `syncUebernehmen()`.
+- Drei-Wege-Abgleich je Feldpfad gegen `tyden.sync.basis`; Listen sind Blätter.
+  Lokale Änderungen gewinnen bei Überschneidung. Beim allerersten Abgleich eines
+  Geräts gewinnt Firebase.
+- Firestore verbietet Listen in Listen (Zutaten). Alle Listen gehen deshalb als
+  `{__liste: "<JSON>"}` hinaus und werden beim Empfang zurückgewandelt.
+- `save()`, `saveRecipes()` und `saveBacken()` rufen `syncAnstossen()` auf
+  (700 ms gesammelt). Beim Empfang wird mit `saveLokal()` ohne Anstoß gespeichert.
+- Neu gezeichnet wird nicht, solange ein Eingabefeld außerhalb eines Dialogs den Fokus
+  hat; das wird beim Verlassen nachgeholt.
+- SDK: Firebase compat 10.12.2 von gstatic, erst beim Verbinden nachgeladen.
+- Tests: `window.firebase` vor dem Laden durch eine Attrappe ersetzen (compat-API mit
+  `collection().doc().collection()`, `onSnapshot`, `set`, `update` mit `FieldPath`).
+- Falle: Übernommene Objekte immer kopieren. Teilen sich DB und Basis ein Objekt,
+  sieht der Abgleich lokale Änderungen nicht mehr.
+
 ## Externe Dienste
 
 - **Google Kalender**, nur lesend, über Google Identity Services. Termine werden auf
@@ -187,7 +214,7 @@ Fehler nicht auf. Vor dem Ausliefern alle Reiter einmal durchklicken.
 
 ## Stand
 
-Version 0.8.0. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
+Version 0.9.0. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
 66 Gerichte, 23 Backrezepte.
 
 Offen:
@@ -195,6 +222,8 @@ Offen:
   `false`. Danach wäre der Kartensatz neu zu drucken.
 - Ohne Rezept: Flammkuchen (TM6), Lachsburger, Bratwurstcarbonara. Karotten-
   Kartoffelsuppe bleibt absichtlich ohne.
+- Abgleich über Firebase ist gebaut (0.9.0), beim Nutzer noch einzurichten.
+  Zeichnungen und Wochennotizen sind bewusst noch nicht dabei.
 - Für die Einkaufsliste ist Apple Erinnerungen der bevorzugte Weg (seit 0.8.0).
 - Microsoft To Do ist gebaut, aber beim Nutzer noch nicht in Betrieb: Sein privates
   Microsoft-Konto hat kein Verzeichnis, deshalb kommt er nicht ins Azure-Portal. Er

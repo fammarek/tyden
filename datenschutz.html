@@ -36,6 +36,15 @@ Nutzers. Es findet keine Übertragung an den Betreiber dieser Seite statt, weil 
 keinen Betreiberserver gibt. Löscht der Nutzer die Browserdaten, sind auch die
 Anwendungsdaten gelöscht.</p>
 
+<h2>Abgleich zwischen Geräten (optional)</h2>
+<p>Richtet der Nutzer den Abgleich ein, werden Essensplan, Einkaufslisten, Vorrat,
+Rezepte, Vorhaben und Notizen zusätzlich in einer Firestore-Datenbank in seinem eigenen
+Google-Firebase-Projekt gespeichert, damit seine anderen Geräte denselben Stand sehen.
+Zeichnungen und Wochennotizen bleiben auf dem Gerät. Zugang hat nur, wer den
+Familien-Code kennt. Ohne eingerichteten Abgleich findet keine solche Übertragung statt.
+Für Firebase gilt die
+<a href="https://firebase.google.com/support/privacy">Datenschutzerklärung von Google Firebase</a>.</p>
+
 <h2>Google Kalender</h2>
 <p>Die Anwendung fordert ausschließlich die Berechtigung
 <code>calendar.readonly</code> an. Sie liest Termine der angezeigten Woche, um sie

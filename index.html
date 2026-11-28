@@ -18,7 +18,7 @@
 <body>
 
 <header class="site">
-  <div class="brand"><i></i><b>Týden</b><span class="ver" id="version"></span></div>
+  <div class="brand"><i></i><b>Týden</b><span class="ver" id="version"></span><span class="syncpunkt" id="syncPunkt"></span></div>
 
   <div class="weeknav">
     <button class="nav" id="prev" aria-label="Vorige Woche">&lsaquo;</button>
@@ -424,6 +424,37 @@
       <b>Testen</b> auf <b>Produktion</b> setzen — im Testmodus läuft die Freigabe nach sieben Tagen ab.</p>
     <div id="gCals"></div>
     <hr>
+    <h3>Alle Geräte abgleichen</h3>
+    <div id="syncStatus" class="gstatus"></div>
+    <div id="syncEinrichten">
+      <p class="hint">Mit Google Firebase sehen alle Geräte der Familie denselben Stand:
+        Essensplan, Einkaufs- und Backliste mit Haken, Vorrat, Rezepte, Vorhaben, Tagesnotizen
+        und Notizen. Die Pencil-Zeichnungen bleiben auf dem Gerät. Einrichtung in <b>README.md</b>.</p>
+      <div class="field">
+        <label class="lbl">Einladung von einem anderen Gerät (beginnt mit TYDEN1:)</label>
+        <textarea id="syncEinladung" rows="2" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+      </div>
+      <p class="hint">Oder beim ersten Gerät: Konfiguration aus Firebase und einen Familien-Code.</p>
+      <div class="field">
+        <label class="lbl">Firebase-Konfiguration (den ganzen Schnipsel mit apiKey einfügen)</label>
+        <textarea id="syncKonfig" rows="4" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+      </div>
+      <div class="field">
+        <label class="lbl">Familien-Code (leer lassen, dann erzeugt die App einen)</label>
+        <input id="syncCode" autocapitalize="off" autocorrect="off" spellcheck="false">
+      </div>
+      <div class="baracts"><button class="btn" id="syncVerbinden">Abgleich einrichten</button></div>
+    </div>
+    <div id="syncVerbunden">
+      <p class="hint">Für jedes weitere Gerät: Einladung schicken, dort in Týden unter Zahnrad →
+        Alle Geräte abgleichen einfügen. Wer die Einladung hat, sieht alle Daten — nur innerhalb
+        der Familie weitergeben.</p>
+      <div class="baracts">
+        <button class="btn" id="syncKopieren">Einladung weitergeben</button>
+        <button class="btn ghost" id="syncTrennen">Abgleich beenden</button>
+      </div>
+    </div>
+    <hr>
     <h3>Apple Erinnerungen</h3>
     <p class="hint">Der Knopf <b>An Erinnerungen</b> bei den Einkaufslisten startet einen
       Kurzbefehl, der jede offene Position als eigene Erinnerung anlegt. Ohne Konto und
@@ -506,6 +537,7 @@
 <script src="notizen.js"></script>
 <script src="notizen-fest.js"></script>
 <script src="claude.js"></script>
+<script src="sync.js"></script>
 <script>start();</script>
 </body>
 </html>

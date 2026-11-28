@@ -353,6 +353,7 @@ window.BACKEN = BACKEN;
 function saveBacken(){
   window.BACKEN = BACKEN;
   try { localStorage.setItem(K_BACK, JSON.stringify(BACKEN)); } catch(e){}
+  if (typeof syncAnstossen === "function") syncAnstossen();
 }
 
 /* ---------- Speicher ----------

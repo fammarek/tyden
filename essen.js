@@ -26,6 +26,7 @@ let RECIPES = (function(){
 })();
 function saveRecipes(){
   try { localStorage.setItem(K_RECS, JSON.stringify(RECIPES)); } catch(e){}
+  if (typeof syncAnstossen === "function") syncAnstossen();
 }
 
 const byId = id => RECIPES.find(r => r.id === id);

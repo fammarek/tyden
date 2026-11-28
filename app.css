@@ -232,6 +232,10 @@ dialog::backdrop{background:rgba(27,42,33,.55);backdrop-filter:blur(3px)}
   font-size:.86rem;margin-bottom:1rem}
 .gstatus{border-radius:9px;padding:.6rem .85rem;margin-bottom:.9rem;font-size:.88rem;
   background:rgba(44,81,64,.1);border:1px solid var(--line)}
+.syncpunkt{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-left:.45rem;
+  vertical-align:middle;background:transparent}
+.syncpunkt.on{background:var(--leaf)}
+.syncpunkt.warn{background:#9B3C32}
 .gstatus.on{background:rgba(71,117,90,.16);border-color:var(--leaf)}
 hr{border:none;border-top:1px solid var(--line);margin:1.1rem 0}
 h3{font-size:1.1rem;margin-bottom:.5rem}
