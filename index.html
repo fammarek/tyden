@@ -254,6 +254,7 @@
   <div class="sfoot">
     <button class="btn" id="newDish">Neues Gericht</button>
     <button class="btn ghost" id="exportJs">Rezepte exportieren</button>
+    <button class="btn ghost" data-ghpush>Ins Repository</button>
     <button class="btn ghost" id="resetAll">Zurücksetzen</button>
   </div>
 </div></dialog>
@@ -455,6 +456,17 @@
       </div>
     </div>
     <hr>
+    <h3>Rezepte ins Repository</h3>
+    <div id="ghStatus" class="gstatus"></div>
+    <p class="hint">Schreibt die Rezepte und Backrezepte dieses Geräts nach <b>rezepte.js</b> und
+      <b>backen.js</b> im GitHub-Repository. Vorher zeigt die App, was neu ist und was sich ändert.
+      Rezepte, die nur im Repository stehen, bleiben erhalten. Einrichtung des Tokens in <b>README.md</b>.</p>
+    <div class="field">
+      <label class="lbl">GitHub-Token (nur für dieses Repository, Inhalte lesen und schreiben)</label>
+      <input id="ghToken" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
+    </div>
+    <div class="baracts"><button class="btn" id="ghPush">Rezepte jetzt ins Repository</button></div>
+    <hr>
     <h3>Apple Erinnerungen</h3>
     <p class="hint">Der Knopf <b>An Erinnerungen</b> bei den Einkaufslisten startet einen
       Kurzbefehl, der jede offene Position als eigene Erinnerung anlegt. Ohne Konto und
@@ -538,6 +550,7 @@
 <script src="notizen-fest.js"></script>
 <script src="claude.js"></script>
 <script src="sync.js"></script>
+<script src="github.js"></script>
 <script>start();</script>
 </body>
 </html>

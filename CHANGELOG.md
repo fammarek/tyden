@@ -9,6 +9,27 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.11.0 — 28. November 2026
+
+**Neu**
+- Knopf "Ins Repository" in der Rezeptkartei und unter Zahnrad. Er schreibt die
+  Rezepte und Backrezepte des Geräts direkt nach rezepte.js und backen.js auf GitHub.
+  Vorher zeigt die App, welche Gerichte neu sind und welche sich ändern, und fragt
+  nach. Rezepte, die nur im Repository stehen, bleiben erhalten. Dafür braucht es
+  einmalig einen GitHub-Token, Einrichtung in README.md.
+- Die eigenen Rezepte vom iPad stehen jetzt fest im Repository: Svíčková, Eierlikör,
+  Kürbisrisotto, Bolognese, Pizzateig, Käsefondue, Rösti-Cheeseburger und zwölf
+  Backrezepte, darunter Pracny, Linzer Kränzchen, Mandelkipferl, Lebkuchen,
+  Regenbogentorte und die Marlenka-Kugeln.
+
+**Hinweis**
+- Auf dem iPad einmal in der Rezeptkartei und im Backen-Reiter auf *Zurücksetzen*
+  tippen. Die Arbeitskopie dort stammt noch von vor der Vereinheitlichung der
+  Zutatennamen (v0.7.2); nach dem Zurücksetzen ist sie auf dem neuen Stand, und es geht
+  nichts verloren, weil alle eigenen Rezepte jetzt in den Dateien stehen.
+
+---
+
 ## v0.10.2 — 28. November 2026
 
 **Neu**

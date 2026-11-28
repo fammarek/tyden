@@ -50,8 +50,9 @@ Apple Pencil. Tschechische Bezüge sind gewollt (Name, Gerichte, Sonderzeichen).
 | `index.html` | Gerüst: Kopfzeile, Reiter, Abschnitte, alle Dialoge, Skriptreihenfolge |
 | `app.js` | Version, Speicher, Kalenderwochen-Logik, Google-Anbindung, Reiter, Drucken, `start()` |
 | `essen.js` | Essensplan, Würfel, Rezeptkartei, Einkaufsliste, Zutaten-Zusammenfassung, Vorrat |
-| `rezepte.js` | `window.REZEPTE`, 66 Gerichte |
-| `backen.js` | `BACKEN_BASE` mit 23 Backrezepten, Backen-Reiter, eigener Einkaufszettel |
+| `rezepte.js` | `window.REZEPTE`, 73 Gerichte |
+| `backen.js` | `BACKEN_BASE` mit 35 Backrezepten, Backen-Reiter, eigener Einkaufszettel |
+| `github.js` | Rezepte vom Gerät per GitHub-API ins Repository schreiben |
 | `monat.js` | Monatsansicht, Vorhaben als Balken, Feiertage Baden-Württemberg |
 | `notizen.js` | Wochennotizblock: Zeichenfläche für den Pencil, Textebene, Seiten |
 | `notizen-fest.js` | Dauerhafte Notizen: Seiten, Punkte, Unterpunkte |
@@ -114,6 +115,20 @@ Sicherung (Zahnrad): `DB` plus `rezepte` (RECIPES), `backrezepte` (BACKEN) und
 `zeichnungen` (alle IndexedDB-Seiten, `notizenAlle()` / `notizenEinspielen()` in
 notizen.js) in einer Datei. Beim Laden werden die drei Schlüssel herausgenommen, bevor
 der Rest in `DB` geht.
+
+## Rezepte ins Repository (github.js)
+
+Knopf schreibt über die GitHub-Contents-API (`PUT /repos/<repo>/contents/<datei>`)
+mit einem fein granulierten Token des Nutzers (`tyden.github` im localStorage, nie im
+Repository). Zusammenführung: Gerät gewinnt je `id`, Repository-Einträge ohne
+Gegenstück bleiben. `rezepte.js` wird ganz neu geschrieben (`rezepteDatei()`), in
+`backen.js` nur der Block von `const BACKEN_BASE = [` bis zum ersten `\n];\n`
+(`backenDatei()`). Beide Formate sind stabil: ein zweiter Lauf ändert nichts. Wer die
+Dateien von Hand bearbeitet, hält sich an dieses Format, sonst erzeugt der nächste
+Knopfdruck eine große Formatänderung. Die Vorbereitung im Browser prüft vor dem
+Schreiben nichts gegen veraltete Arbeitskopien: Ist eine Arbeitskopie älter als die
+Datei, erscheinen ihre Gerichte als geändert. Deshalb nach Änderungen an den Dateien
+dem Nutzer *Zurücksetzen* empfehlen.
 
 ## Datenschemata
 
@@ -231,8 +246,8 @@ Fehler nicht auf. Vor dem Ausliefern alle Reiter einmal durchklicken.
 
 ## Stand
 
-Version 0.10.2. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
-66 Gerichte, 23 Backrezepte.
+Version 0.11.0. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
+73 Gerichte, 35 Backrezepte.
 
 Offen:
 - Der Nutzer hat die 66 Rezepte noch nicht durchgesehen; `ok` steht fast überall auf

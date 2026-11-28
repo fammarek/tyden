@@ -1,4 +1,4 @@
-# Týden · Wochenplan — v0.10.2
+# Týden · Wochenplan — v0.11.0
 
 Ein Wochenplaner fürs iPad: Kalender, Essensplan, Einkaufsliste und ein Notizblock
 für den Apple Pencil. Alles liegt in einer statischen Webseite. Die Daten bleiben
@@ -19,6 +19,7 @@ auf dem Gerät, auf Wunsch gleichen alle Geräte der Familie über Firebase ab.
 | `notizen-fest.js` | Dauerhafte Notizen mit Seiten und Unterpunkten |
 | `erinnerungen.js` | Einkaufsliste an Apple Erinnerungen über einen Kurzbefehl |
 | `sync.js` | Abgleich aller Geräte über Google Firebase |
+| `github.js` | Rezepte vom Gerät ins Repository schreiben |
 | `claude.js` | Rezept aus Foto oder Link, Vorschläge aus dem Vorrat |
 | `rezepte.js` | **Die Rezepte.** Einzige Quelle für App und Kartendruck |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | Offline-Betrieb und Homescreen-Symbol |
@@ -203,6 +204,27 @@ Die Einladung ist der Schlüssel zu allen Daten. Nur innerhalb der Familie weite
 - Google-Kalender, Kurzbefehl und Microsoft-Zugang bleiben je Gerät eingestellt.
 - Der Punkt oben links: grün verbunden, rot gestört (Grund unter Zahnrad), kein Punkt
   heißt nicht eingerichtet.
+
+## Rezepte ins Repository
+
+Unter Zahnrad → **Rezepte ins Repository** (oder in der Rezeptkartei → *Ins
+Repository*) schreibt die App die Rezepte dieses Geräts nach `rezepte.js` und
+`backen.js`. Vorher zeigt sie, was neu ist und was sich ändert.
+
+Einmalig einen Token anlegen, der nur dieses Repository beschreiben darf:
+
+1. Auf github.com anmelden, oben rechts aufs Profilbild → **Settings**.
+2. Ganz unten links **Developer settings** → **Personal access tokens** →
+   **Fine-grained tokens** → **Generate new token**.
+3. **Token name** `Tyden iPad`, **Expiration** zum Beispiel ein Jahr.
+4. **Repository access**: *Only select repositories* → `fammarek/tyden`.
+5. **Permissions** → *Repository permissions* → **Contents**: *Read and write*.
+   Sonst nichts.
+6. **Generate token**, den Token (beginnt mit `github_pat_`) kopieren und in Týden
+   unter Zahnrad → *Rezepte ins Repository* einfügen.
+
+Der Token liegt nur im Browser dieses Geräts und wird nicht abgeglichen. Läuft er ab,
+meldet die App das; dann auf GitHub einen neuen erzeugen.
 
 ## Apple Erinnerungen einrichten
 

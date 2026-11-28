@@ -6,7 +6,7 @@
 
 /* Versionsstand. Bei jeder Änderung hier und in sw.js gleich setzen,
    damit der Offline-Speicher die neue Fassung sicher übernimmt. */
-const VERSION = "0.10.2";
+const VERSION = "0.11.0";
 
 const DAYS = ["Mo","Di","Mi","Do","Fr","Sa","So"];
 const DAYNAME = {Mo:"Montag",Di:"Dienstag",Mi:"Mittwoch",Do:"Donnerstag",Fr:"Freitag",Sa:"Samstag",So:"Sonntag"};
@@ -785,6 +785,7 @@ function start(){
   initPageScroll();
   renderAll();
   initSync();
+  initGithub();
   kopfHoehe();
   window.addEventListener("resize", kopfHoehe);
   window.addEventListener("orientationchange", () => setTimeout(kopfHoehe, 250));
