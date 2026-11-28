@@ -125,10 +125,12 @@ Gegenstück bleiben. `rezepte.js` wird ganz neu geschrieben (`rezepteDatei()`), 
 `backen.js` nur der Block von `const BACKEN_BASE = [` bis zum ersten `\n];\n`
 (`backenDatei()`). Beide Formate sind stabil: ein zweiter Lauf ändert nichts. Wer die
 Dateien von Hand bearbeitet, hält sich an dieses Format, sonst erzeugt der nächste
-Knopfdruck eine große Formatänderung. Die Vorbereitung im Browser prüft vor dem
-Schreiben nichts gegen veraltete Arbeitskopien: Ist eine Arbeitskopie älter als die
-Datei, erscheinen ihre Gerichte als geändert. Deshalb nach Änderungen an den Dateien
-dem Nutzer *Zurücksetzen* empfehlen.
+Knopfdruck eine große Formatänderung. Schutz gegen veraltete Arbeitskopien: `nurSchreibweise()` behandelt Rezepte als
+unverändert, deren Zutaten sich nur in der Schreibweise unterscheiden (gleicher
+`zerlege()`-Schlüssel, gleiche Menge, Einheit leer gegen Zehen/Stange/Blatt); neue
+Rezepte mit gleichem `grundName()` wie ein vorhandenes werden nicht angelegt. Ist das
+schon einmal schiefgegangen (v0.11.1): Push vom iPad mit alter Kopie. Nach Änderungen
+an den Dateien trotzdem *Zurücksetzen* empfehlen.
 
 ## Datenschemata
 
@@ -246,7 +248,7 @@ Fehler nicht auf. Vor dem Ausliefern alle Reiter einmal durchklicken.
 
 ## Stand
 
-Version 0.11.1. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
+Version 0.11.2. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
 73 Gerichte, 35 Backrezepte.
 
 Offen:

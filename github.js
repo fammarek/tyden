@@ -87,18 +87,49 @@ function backenDatei(alt, liste){
 }
 
 /* ---------- Zusammenführen ---------- */
+/* Gleiche Zutat, nur anders geschrieben? "rote Zwiebeln" und "Zwiebel, rot",
+   "Knoblauchzehen" und "Knoblauch" mit der Einheit Zehen. Eine ältere
+   Arbeitskopie auf dem Gerät soll die vereinheitlichten Namen im Repository
+   nicht zurückdrehen. */
+function zutGleich(a, b){
+  if (!Array.isArray(a) || !Array.isArray(b)) return false;
+  if ((Number(a[1]) || 0) !== (Number(b[1]) || 0) || (a[3] || "") !== (b[3] || "")) return false;
+  const ta = zerlege(a[0]), tb = zerlege(b[0]);
+  // "Kartoffeln (Drillinge)" und "Kartoffeln, Drillinge" sind dasselbe
+  const blank = n => ohneAkzent(String(n || "").toLowerCase()).replace(/[^a-z0-9]/g, "");
+  if (ta.key !== tb.key && blank(a[0]) !== blank(b[0])) return false;
+  const ua = a[2] || ta.mass || "", ub = b[2] || tb.mass || "";
+  // drei Knoblauch ohne Einheit sind drei Zehen
+  const zaehlbar = ["Zehen", "Stange", "Blatt", "Stück"];
+  return ua === ub || (!ua && zaehlbar.indexOf(ub) >= 0) || (!ub && zaehlbar.indexOf(ua) >= 0);
+}
+function nurSchreibweise(g, r){
+  const felder = Object.keys(Object.assign({}, g, r)).filter(k => k !== "zut");
+  if (felder.some(k => JSON.stringify(g[k]) !== JSON.stringify(r[k]))) return false;
+  const zg = g.zut || [], zr = r.zut || [];
+  return zg.length === zr.length && zg.every((z, i) => zutGleich(z, zr[i]));
+}
+/* Dasselbe Rezept unter anderer Kennung, etwa zweimal mit Claude angelegt:
+   verglichen wird der deutsche Name vor dem Gedankenstrich. */
+function grundName(n){
+  return ohneAkzent(String(n || "").split(" – ")[0].toLowerCase()).replace(/[^a-z0-9]+/g, "");
+}
 function zusammen(repo, geraet){
-  const neu = [], geaendert = [];
+  const neu = [], geaendert = [], doppelt = [];
   const ergebnis = repo.map(r => {
     const g = geraet.find(x => x.id === r.id);
-    if (!g) return r;
-    if (JSON.stringify(g) !== JSON.stringify(r)) geaendert.push(g.name || g.id);
+    if (!g || JSON.stringify(g) === JSON.stringify(r) || nurSchreibweise(g, r)) return r;
+    geaendert.push(g.name || g.id);
     return g;
   });
   geraet.forEach(g => {
-    if (!repo.some(r => r.id === g.id)){ ergebnis.push(g); neu.push(g.name || g.id); }
+    if (repo.some(r => r.id === g.id)) return;
+    const gleich = repo.find(r => grundName(r.name) === grundName(g.name));
+    if (gleich){ doppelt.push(g.name || g.id); return; }
+    ergebnis.push(g);
+    neu.push(g.name || g.id);
   });
-  return {liste: ergebnis, neu: neu, geaendert: geaendert};
+  return {liste: ergebnis, neu: neu, geaendert: geaendert, doppelt: doppelt};
 }
 
 /* ---------- GitHub ---------- */
@@ -181,6 +212,7 @@ async function rezepteInsRepo(){
     const text = "Das kommt ins Repository:" +
       zeile("Neue Gerichte", r.neu) + zeile("Geänderte Gerichte", r.geaendert) +
       zeile("Neue Backrezepte", b.neu) + zeile("Geänderte Backrezepte", b.geaendert) +
+      zeile("Nicht übernommen, weil schon unter anderem Namen vorhanden", r.doppelt.concat(b.doppelt)) +
       ((!r.neu.length && !r.geaendert.length && !b.neu.length && !b.geaendert.length)
         ? "\nNur die Schreibweise der Dateien wird vereinheitlicht." : "") +
       "\n\nRezepte, die nur im Repository stehen, bleiben erhalten. Weiter?";

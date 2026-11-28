@@ -9,6 +9,18 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.11.2 — 28. November 2026
+
+**Behoben**
+- Der Knopf "Ins Repository" hat von einem iPad mit älterer Arbeitskopie die alten
+  Zutatennamen zurückgeschrieben ("Knoblauchzehen", "rote Zwiebeln") und drei
+  Backrezepte ein zweites Mal angelegt. Das Repository ist wieder auf dem richtigen
+  Stand. Künftig erkennt der Knopf, wenn sich ein Rezept nur in der Schreibweise der
+  Zutaten unterscheidet, und lässt die Fassung im Repository stehen. Rezepte, die unter
+  fast gleichem Namen schon da sind, legt er nicht noch einmal an und nennt sie vorher.
+
+---
+
 ## v0.11.1 — 28. November 2026
 
 **Geändert**
