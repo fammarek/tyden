@@ -9,6 +9,15 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.13.2 — 28. November 2026
+
+**Neu**
+- Unter Zahnrad → Alle Geräte abgleichen steht jetzt, mit welchem Familienbereich das
+  Gerät verbunden ist (die letzten vier Zeichen des Codes). Zeigen zwei Geräte
+  verschiedene Zeichen, sind sie mit verschiedenen Codes verbunden und sehen sich nicht.
+
+---
+
 ## v0.13.1 — 28. November 2026
 
 **Behoben**

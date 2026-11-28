@@ -496,8 +496,11 @@ function syncStatus(){
   else if (!syncBereit){ t = "Verbinde …"; }
   else {
     const z = new Date(syncZuletzt);
-    t = "✓ Dieses Gerät ist verbunden. Zuletzt abgeglichen um " + z.getHours() + ":" +
-      String(z.getMinutes()).padStart(2, "0") + " Uhr.";
+    // Die letzten Zeichen des Codes, damit man auf zwei Geräten vergleichen kann,
+    // ob sie wirklich im selben Familienbereich sind
+    t = "✓ Verbunden mit Familienbereich " + g.code.slice(-4).toUpperCase() +
+      ". Zuletzt abgeglichen um " + z.getHours() + ":" + String(z.getMinutes()).padStart(2, "0") +
+      " Uhr. Alle Geräte müssen hier dieselben vier Zeichen zeigen.";
     art = " on";
   }
   el.textContent = t;
