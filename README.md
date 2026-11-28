@@ -1,4 +1,4 @@
-# Týden · Wochenplan — v0.7.3
+# Týden · Wochenplan — v0.8.0
 
 Ein Wochenplaner fürs iPad: Kalender, Essensplan, Einkaufsliste und ein Notizblock
 für den Apple Pencil. Alles liegt in einer statischen Webseite, die Daten bleiben
@@ -17,6 +17,7 @@ auf dem Gerät.
 | `tasten.js` | Sonderzeichenleiste über der Tastatur |
 | `notizen.js` | Zeichenfläche für den Pencil |
 | `notizen-fest.js` | Dauerhafte Notizen mit Seiten und Unterpunkten |
+| `erinnerungen.js` | Einkaufsliste an Apple Erinnerungen über einen Kurzbefehl |
 | `claude.js` | Rezept aus Foto oder Link, Vorschläge aus dem Vorrat |
 | `rezepte.js` | **Die Rezepte.** Einzige Quelle für App und Kartendruck |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | Offline-Betrieb und Homescreen-Symbol |
@@ -114,6 +115,49 @@ Plan, Notizen und Rezepte liegen im Speicher des Browsers, Zeichnungen in Indexe
 Unter Zahnrad → **Sicherung speichern** bekommst du alles als JSON; *Sicherung laden*
 spielt es zurück. Wer Safari-Daten löscht, löscht auch die App-Daten — vor so etwas
 also sichern.
+
+## Apple Erinnerungen einrichten
+
+Der Knopf **An Erinnerungen** bei beiden Einkaufslisten schickt alles Offene an
+einen Kurzbefehl auf dem iPad, der daraus einzelne Erinnerungen macht. Kein Konto,
+keine Anmeldung, nichts läuft ab. Teilt ihr die Erinnerungsliste in der Familie,
+sehen alle die Einkäufe auf ihren iPhones.
+
+**Einmalig vorbereiten**
+
+1. In der App **Erinnerungen** eine Liste **Einkauf** anlegen (oder eine vorhandene nehmen).
+   Zum Teilen mit der Familie: Liste antippen → *…* → *Liste teilen*.
+
+**Den Kurzbefehl bauen** — App **Kurzbefehle** öffnen, oben **+** tippen.
+Die Aktionen findest du jeweils über das Suchfeld unten („Aktion suchen“).
+Englische Namen in Klammern, falls das iPad auf Englisch steht.
+
+1. Oben auf den Namen tippen → **Umbenennen** → `Tyden Einkauf`.
+2. Aktion **Text teilen** (*Split Text*) hinzufügen. Als Eingabe
+   **Kurzbefehl-Eingabe** wählen, teilen nach **Zeilenumbrüche**.
+   Danach unter dem Info-Symbol (i) prüfen, dass der Kurzbefehl **Text** als
+   Eingabe annimmt.
+3. Aktion **Erinnerungen suchen** (*Find Reminders*): Filter hinzufügen
+   **Liste ist Einkauf** und **Ist erledigt ist falsch**.
+4. Aktion **Text kombinieren** (*Combine Text*) mit den gefundenen Erinnerungen,
+   kombinieren mit **Zeilenumbrüche**. Das braucht es nur, damit nichts doppelt
+   angelegt wird.
+5. Aktion **Mit jedem wiederholen** (*Repeat with Each*) und als Liste
+   **Geteilter Text** aus Schritt 2 wählen. Innerhalb der Wiederholung:
+   - Aktion **Wenn** (*If*): **Kombinierter Text** · **enthält** · **Wiederholungsobjekt**.
+   - Im Teil **Sonst** (*Otherwise*) die Aktion **Neue Erinnerung hinzufügen**
+     (*Add New Reminder*): Titel **Wiederholungsobjekt**, Liste **Einkauf**.
+   - Den Teil zwischen *Wenn* und *Sonst* leer lassen.
+6. Fertig. Beim ersten Lauf fragt iOS, ob der Kurzbefehl auf Erinnerungen zugreifen
+   darf — **Immer erlauben**.
+
+**In Týden**: Zahnrad → Apple Erinnerungen. Steht dort nichts, wird
+`Tyden Einkauf` benutzt. Wer einen anderen Namen gewählt hat, trägt ihn hier genau
+so ein. Wer die Backzutaten in eine eigene Liste haben will, baut den Kurzbefehl ein
+zweites Mal mit anderer Liste und trägt seinen Namen im Feld fürs Backen ein.
+
+Nach dem Senden steht die Kurzbefehle-App vorn; mit einem Wisch zurück zu Týden.
+Jede Zeile wird eine Erinnerung, etwa „Zwiebel (Gulasch, Linsensuppe) — 3×“.
 
 ## Microsoft To Do einrichten
 

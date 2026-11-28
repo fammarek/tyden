@@ -56,6 +56,7 @@ Apple Pencil. Tschechische Bezüge sind gewollt (Name, Gerichte, Sonderzeichen).
 | `notizen-fest.js` | Dauerhafte Notizen: Seiten, Punkte, Unterpunkte |
 | `claude.js` | Anthropic-Anbindung: Rezept aus Foto oder Link, Vorschläge, Notizen abschreiben |
 | `mstodo.js` | Microsoft To Do über Graph, Anmeldung mit PKCE |
+| `erinnerungen.js` | Apple Erinnerungen über den Kurzbefehl `shortcuts://run-shortcut` |
 | `tasten.js` | Sonderzeichenleiste über der Tastatur, standardmäßig aus |
 | `app.css` | Gestaltung inklusive Jahreszeiten-Farben und Druckbereich |
 | `sw.js` | Service Worker, Netz zuerst mit Zwischenspeicher als Rückfall |
@@ -66,7 +67,7 @@ Apple Pencil. Tschechische Bezüge sind gewollt (Name, Gerichte, Sonderzeichen).
 
 Skriptreihenfolge in `index.html`:
 `rezepte.js`, `app.js`, `essen.js`, `backen.js`, `monat.js`, `mstodo.js`,
-`notizen.js`, `notizen-fest.js`, `claude.js`, `tasten.js`, dann `start()`.
+`erinnerungen.js`, `tasten.js`, `notizen.js`, `notizen-fest.js`, `claude.js`, dann `start()`.
 
 ## Version und Offline-Speicher
 
@@ -151,6 +152,11 @@ durchgehen. Wasser steht nie auf einer Liste.
 - **Microsoft To Do** über Graph. Je Versand eine Liste „Einkauf KW xx"
   beziehungsweise „Backen KW xx"; vorhandene Aufgaben werden nicht doppelt angelegt.
   Microsoft gibt Web-Apps einen Zugang nur für 24 Stunden.
+- **Apple Erinnerungen** über einen Kurzbefehl, den der Nutzer selbst baut (Anleitung
+  in README.md). Die App öffnet `shortcuts://run-shortcut?name=…&input=text&text=…`,
+  eine Position pro Zeile, dieselben Titel wie bei To Do. Kein `x-success`: das würde
+  in Safari statt in der Home-Bildschirm-App landen. Name des Kurzbefehls in
+  `DB.settings.erKurzbefehl`, fürs Backen optional `erKurzbefehlBacken`.
 
 ## Testen
 
@@ -180,7 +186,7 @@ Fehler nicht auf. Vor dem Ausliefern alle Reiter einmal durchklicken.
 
 ## Stand
 
-Version 0.7.3. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
+Version 0.8.0. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
 66 Gerichte, 23 Backrezepte.
 
 Offen:
@@ -188,6 +194,7 @@ Offen:
   `false`. Danach wäre der Kartensatz neu zu drucken.
 - Ohne Rezept: Flammkuchen (TM6), Lachsburger, Bratwurstcarbonara. Karotten-
   Kartoffelsuppe bleibt absichtlich ohne.
+- Für die Einkaufsliste ist Apple Erinnerungen der bevorzugte Weg (seit 0.8.0).
 - Microsoft To Do ist gebaut, aber beim Nutzer noch nicht in Betrieb: Sein privates
   Microsoft-Konto hat kein Verzeichnis, deshalb kommt er nicht ins Azure-Portal. Er
   wollte dafür ein kostenloses Azure-Konto anlegen.

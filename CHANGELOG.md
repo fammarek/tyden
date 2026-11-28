@@ -9,6 +9,21 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.8.0 — 28. November 2026
+
+**Neu**
+- Knopf "An Erinnerungen" bei der Wochen- und der Backliste. Er übergibt alles Offene
+  an einen Kurzbefehl auf dem iPad, der jede Position als eigene Erinnerung anlegt.
+  Es braucht kein Konto und keine Anmeldung, und der Zugang läuft nicht ab. Was in
+  der Liste schon offen steht, legt der Kurzbefehl nicht doppelt an. Die Einrichtung
+  des Kurzbefehls steht in README.md, den Namen trägt man unter Zahnrad ein.
+
+**Hinweis**
+- Microsoft To Do bleibt in der App, setzt aber weiterhin eine Registrierung im
+  Azure-Portal voraus.
+
+---
+
 ## v0.7.3 — 28. November 2026
 
 **Neu**
