@@ -93,7 +93,10 @@ function einladungText(){
   return "TYDEN1:" + btoa(unescape(encodeURIComponent(roh)));
 }
 function einladungLesen(text){
-  const m = String(text || "").match(/TYDEN1:([A-Za-z0-9+\/=]+)/);
+  // iOS schreibt den Anfang beim Einfügen gern klein ("tyden1:"); Groß- und
+  // Kleinschreibung zählt deshalb beim Vorsatz nicht, und ganz fehlen darf er auch.
+  const t = String(text || "").replace(/\s+/g, "");
+  const m = t.match(/tyden1:([A-Za-z0-9+\/=]+)/i) || t.match(/^([A-Za-z0-9+\/=]{40,})$/);
   if (!m) return null;
   try {
     const d = JSON.parse(decodeURIComponent(escape(atob(m[1]))));

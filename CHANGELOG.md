@@ -9,6 +9,15 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.13.1 — 28. November 2026
+
+**Behoben**
+- Der Einladungscode wurde abgelehnt, wenn iOS den Anfang beim Einfügen klein
+  geschrieben hat ("tyden1:" statt "TYDEN1:"). Jetzt zählt die Schreibweise des
+  Anfangs nicht mehr, und der Code wird auch ohne diesen Anfang erkannt.
+
+---
+
 ## v0.13.0 — 28. November 2026
 
 **Geändert**
