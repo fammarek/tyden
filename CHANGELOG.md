@@ -9,6 +9,15 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.11.1 — 28. November 2026
+
+**Geändert**
+- Unter Zahnrad → Alle Geräte abgleichen ist klarer beschriftet, dass die Einladung
+  auch beim ersten Gerät ins oberste Feld gehört und die beiden Felder darunter dann
+  leer bleiben.
+
+---
+
 ## v0.11.0 — 28. November 2026
 
 **Neu**

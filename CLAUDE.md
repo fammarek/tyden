@@ -246,7 +246,7 @@ Fehler nicht auf. Vor dem Ausliefern alle Reiter einmal durchklicken.
 
 ## Stand
 
-Version 0.11.0. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
+Version 0.11.1. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
 73 Gerichte, 35 Backrezepte.
 
 Offen:
