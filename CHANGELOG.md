@@ -9,6 +9,18 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.13.3 — 6. Dezember 2026
+
+**Neu**
+- Neues Gericht: Butterzarte Rinderbäckchen in kräftiger Rotweinsoße. Ein Schmorgericht
+  fürs Wochenende, etwa dreieinhalb Stunden, davon drei im Ofen.
+
+**Behoben**
+- Auf der Einkaufsliste wurden Kilo und Liter auf halbe Einheiten gerundet: 1200 g
+  Fleisch standen als "1 kg" da. Jetzt steht dort 1,2 kg.
+
+---
+
 ## v0.13.2 — 28. November 2026
 
 **Neu**

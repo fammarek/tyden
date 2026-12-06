@@ -47,7 +47,7 @@ Apple Pencil. Tschechische Bezüge sind gewollt (Name, Gerichte, Sonderzeichen).
 | `index.html` | Gerüst: Kopfzeile, Reiter, Abschnitte, alle Dialoge, Skriptreihenfolge |
 | `app.js` | Version, Speicher, Kalenderwochen-Logik, Google-Anbindung, Reiter, Drucken, `start()` |
 | `essen.js` | Essensplan, Würfel, Rezeptkartei, Einkaufsliste, Zutaten-Zusammenfassung, Vorrat |
-| `rezepte.js` | `window.REZEPTE`, 73 Gerichte |
+| `rezepte.js` | `window.REZEPTE`, 74 Gerichte |
 | `backen.js` | `BACKEN_BASE` mit 35 Backrezepten, Backen-Reiter, eigener Einkaufszettel |
 | `github.js` | Rezepte vom Gerät per GitHub-API ins Repository schreiben |
 | `monat.js` | Monatsansicht, Vorhaben als Balken, Feiertage Baden-Württemberg |
@@ -197,6 +197,10 @@ durchgehen. Wasser steht nie auf einer Liste.
   bedienen, Playwright mit `proxy: {server: process.env.HTTPS_PROXY}`.
 - Tests: `window.firebase` vor dem Laden durch eine Attrappe ersetzen (compat-API mit
   `collection().doc().collection()`, `onSnapshot`, `set`, `update` mit `FieldPath`).
+- Neue Gerichte, die auf den Geräten erscheinen sollen, müssen auch ins Firestore-Dokument
+  `rezepte` des Familienbereichs (Format `{liste: {__liste: "<JSON>"}}`, per REST
+  `PATCH …/daten/rezepte?updateMask.fieldPaths=liste`). Die Arbeitskopie auf den Geräten
+  hat Vorrang vor der Datei; über den Abgleich kommt die Änderung ohne *Zurücksetzen* an.
 - Falle: Übernommene Objekte immer kopieren. Teilen sich DB und Basis ein Objekt,
   sieht der Abgleich lokale Änderungen nicht mehr.
 
@@ -240,11 +244,11 @@ Fehler nicht auf. Vor dem Ausliefern alle Reiter einmal durchklicken.
 
 ## Stand
 
-Version 0.13.2. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
-73 Gerichte, 35 Backrezepte.
+Version 0.13.3. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
+74 Gerichte, 35 Backrezepte.
 
 Offen:
-- Der Nutzer hat die 73 Rezepte noch nicht durchgesehen; `ok` steht fast überall auf
+- Der Nutzer hat die 74 Rezepte noch nicht durchgesehen; `ok` steht fast überall auf
   `false`. Danach wäre der Kartensatz neu zu drucken.
 - Ohne Rezept: Flammkuchen (TM6), Lachsburger, Bratwurstcarbonara. Karotten-
   Kartoffelsuppe bleibt absichtlich ohne.

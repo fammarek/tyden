@@ -217,8 +217,10 @@ function addZut(sum, z, mult, rezept){
 }
 const KLEIN_UNITS = ["Prise","TL","EL","Messerspitze"];
 function fmtEinheit(v, u){
-  if (u === "g"  && v >= 1000) return fmtAmount(v / 1000) + " kg";
-  if (u === "ml" && v >= 1000) return fmtAmount(v / 1000) + " l";
+  // Kilo und Liter auf 100 g bzw. 100 ml genau: 1200 g sind 1,2 kg, nicht 1 kg
+  const zehntel = x => String(Math.round(x * 10) / 10).replace(".", ",");
+  if (u === "g"  && v >= 1000) return zehntel(v / 1000) + " kg";
+  if (u === "ml" && v >= 1000) return zehntel(v / 1000) + " l";
   if (!u) return fmtAmount(v) + "×";
   return fmtAmount(v) + " " + u;
 }

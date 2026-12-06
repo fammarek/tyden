@@ -1875,5 +1875,39 @@ window.REZEPTE = [
     "Die Doppel-Rösti auf die Unterseiten legen, die Oberhälften aufsetzen und sofort servieren."
   ],
   tipp: "Für eine Low-Carb-Variante die Buns weglassen, die Doppel-Rösti auf Salatblättern anrichten und mit Kräutersoße servieren."
+},
+{
+  id: "rinderbaeckchen-rotwein", name: "Butterzarte Rinderbäckchen in kräftiger Rotweinsoße", cat: "fleisch", win: "we",
+  time: 210, kh: 9, ok: false,
+  sub: "Drei Stunden im Ofen, dann zerfallen sie unter der Gabel.",
+  zut: [
+    ["Rinderbäckchen",1200,"g","f"],
+    ["Zwiebel",2,"","g"],
+    ["Karotte",2,"","g"],
+    ["Knollensellerie",150,"g","g"],
+    ["Knoblauch",3,"Zehen","g"],
+    ["Tomatenmark",2,"EL","v"],
+    ["Rotwein",500,"ml","v"],
+    ["Rinderbrühe",400,"ml","v"],
+    ["Thymian, frisch",4,"Zweige","g"],
+    ["Rosmarin",2,"Zweige","g"],
+    ["Lorbeerblätter",2,"","v"],
+    ["Wacholderbeeren",4,"","v"],
+    ["Butterschmalz",2,"EL","m"],
+    ["Butter",30,"g","m"],
+    ["Salz",1,"TL","v"],
+    ["Pfeffer",0.5,"TL","v"]
+  ],
+  steps: [
+    "Ofen auf 160 °C Ober- und Unterhitze vorheizen. Die Bäckchen von groben Sehnen und Silberhaut befreien, trocken tupfen, salzen und pfeffern.",
+    "Butterschmalz in einem ofenfesten Bräter stark erhitzen und die Bäckchen rundum kräftig anbraten, bis sie eine dunkle Kruste haben. Herausnehmen.",
+    "Zwiebeln, Karotten und Sellerie grob würfeln, im Bratfett 8 bis 10 Minuten rösten, bis sie Farbe nehmen. Knoblauch und Tomatenmark dazugeben und 2 Minuten mitrösten, bis das Tomatenmark dunkel wird.",
+    "Mit einem Drittel des Rotweins ablöschen und fast ganz einkochen lassen. Mit dem restlichen Wein in zwei weiteren Schritten genauso verfahren — das gibt der Soße Tiefe und Farbe.",
+    "Brühe angießen, Thymian, Rosmarin, Lorbeer und angedrückte Wacholderbeeren dazugeben, die Bäckchen wieder einlegen. Sie sollen zu zwei Dritteln in der Flüssigkeit liegen.",
+    "Zugedeckt etwa 3 Stunden im Ofen schmoren, nach der Hälfte wenden. Fertig sind sie, wenn eine Gabel ohne Widerstand hineingleitet.",
+    "Bäckchen herausnehmen und warm halten. Die Soße durch ein Sieb passieren, das Gemüse gut ausdrücken, und auf etwa 400 ml einkochen.",
+    "Vom Herd nehmen, die kalte Butter in Stücken einrühren, mit Salz und Pfeffer abschmecken und die Bäckchen in der Soße servieren."
+  ],
+  tipp: "Am Vortag geschmort und in der Soße aufgewärmt schmecken sie noch besser; dazu passt ein Sellerie- oder Blumenkohlpüree, wer nicht auf Kohlenhydrate achtet, nimmt Kartoffelpüree oder Semmelknödel."
 }
 ];

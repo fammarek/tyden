@@ -1,4 +1,4 @@
-# Týden · Wochenplan — v0.13.2
+# Týden · Wochenplan — v0.13.3
 
 Ein Wochenplaner fürs iPad: Kalender, Essensplan, Einkaufsliste und ein Notizblock
 für den Apple Pencil. Alles liegt in einer statischen Webseite. Die Daten bleiben
