@@ -9,6 +9,16 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.14.1 — 13. Dezember 2026
+
+**Behoben**
+- Nach einem Update konnte ein Browser die neue Seite mit einer alten Programmdatei
+  aus seinem Zwischenspeicher kombinieren. Auf dem Echo Show wurde der Kopplungscode
+  deshalb als "unvollständiger Einladungscode" abgelehnt. Jetzt trägt jede Datei die
+  Versionsnummer in ihrer Adresse, und die App fragt nach einem Update immer die neue ab.
+
+---
+
 ## v0.14.0 — 13. Dezember 2026
 
 **Neu**

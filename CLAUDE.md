@@ -81,8 +81,12 @@ prüfen.
 
 ## Version und Offline-Speicher
 
-`VERSION` oben in `app.js` und `CACHE` in `sw.js` **müssen gleich sein**. Nur wenn
-sich der Name in `sw.js` ändert, wirft der Offline-Speicher die alte Fassung weg.
+`VERSION` oben in `app.js`, `CACHE` in `sw.js` und das `?v=` hinter **jeder** Skript-
+und CSS-Einbindung in `index.html` **müssen gleich sein**. Nur wenn sich der Name in
+`sw.js` ändert, wirft der Offline-Speicher die alte Fassung weg; das `?v=` sorgt dafür,
+dass Browser ohne Service Worker (etwa Silk auf dem Echo Show) nicht eine alte
+Programmdatei zur neuen Seite laden — das ist in v0.14.0 passiert. Prüfen:
+`grep -o '?v=[0-9.]*' index.html | sort -u` muss genau eine Zeile mit der Version zeigen.
 Bei jeder ausgelieferten Änderung beide hochzählen und `CHANGELOG.md` ergänzen.
 
 Der Service Worker arbeitet nach dem Muster *Netz zuerst, Zwischenspeicher als
@@ -252,7 +256,7 @@ Fehler nicht auf. Vor dem Ausliefern alle Reiter einmal durchklicken.
 
 ## Stand
 
-Version 0.14.0. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
+Version 0.14.1. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
 74 Gerichte, 35 Backrezepte.
 
 Offen:
