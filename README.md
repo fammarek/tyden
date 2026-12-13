@@ -1,4 +1,4 @@
-# Týden · Wochenplan — v0.14.1
+# Týden · Wochenplan — v0.15.0
 
 Ein Wochenplaner fürs iPad: Kalender, Essensplan, Einkaufsliste und ein Notizblock
 für den Apple Pencil. Alles liegt in einer statischen Webseite. Die Daten bleiben
@@ -211,7 +211,9 @@ Die Einladung ist der Schlüssel zu allen Daten. Nur innerhalb der Familie weite
 - Rezepte werden erst geteilt, sobald auf einem Gerät eines bearbeitet wurde. Ab dann
   gilt die geteilte Fassung für alle; eine neue `rezepte.js` kommt über
   *Zurücksetzen* in der Rezeptkartei an.
-- Die Verbindung zum Google Kalender bleibt je Gerät eingestellt.
+- Die Google-Termine kommen über den Abgleich auf alle Geräte. Es reicht, wenn ein
+  Gerät (das iPad) mit Google verbunden ist; Echo Show und iPhone brauchen keine eigene
+  Anmeldung. Frisch werden die Termine, wenn das iPad Týden öffnet.
 - Der Punkt oben links: grün verbunden, rot gestört (Grund unter Zahnrad), kein Punkt
   heißt nicht eingerichtet.
 

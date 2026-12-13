@@ -134,6 +134,10 @@ function syncDokumente(){
   // Rezepte erst, wenn sie hier einmal bearbeitet wurden; sonst gilt die Datei
   try {
     if (localStorage.getItem(K_RECS)) d.rezepte = {liste: RECIPES};
+    // Termine: ein Gerät mit Google-Verbindung legt sie ab, alle anderen zeigen sie,
+    // auch ohne eigene Anmeldung (Echo Show, iPhone)
+    if (EV_STAND) d.termine = {stand: EV_STAND, min: (GRANGE && GRANGE.min) || "",
+      max: (GRANGE && GRANGE.max) || "", ev: GOOGLE_EVENTS, farben: GCOLORS || {}};
     if (localStorage.getItem(K_BACK)) d.backrezepte = {liste: BACKEN};
   } catch(err){}
   return JSON.parse(JSON.stringify(d));
@@ -156,6 +160,16 @@ function syncUebernehmen(id, v){
       break;
     case "rezepte":
       if (Array.isArray(v.liste) && v.liste.length){ RECIPES = v.liste; saveRecipes(); }
+      break;
+    case "termine":
+      // nur übernehmen, was mindestens so frisch ist wie der eigene Stand
+      if (Array.isArray(v.ev) && (Number(v.stand) || 0) >= EV_STAND){
+        GOOGLE_EVENTS = v.ev;
+        GRANGE = v.min && v.max ? {min: v.min, max: v.max} : null;
+        EV_STAND = Number(v.stand) || 0;
+        if (v.farben && Object.keys(v.farben).length) GCOLORS = v.farben;
+        evCacheSchreiben();
+      }
       break;
     case "backrezepte":
       if (Array.isArray(v.liste) && v.liste.length){ BACKEN = v.liste; saveBacken(); }
@@ -340,7 +354,10 @@ function syncEmpfangen(snap){
       // Erster Abgleich dieses Geräts: zusammenführen, nichts Vorhandenes
       // durch Leeres ersetzen. Sonst löscht ein fast leeres Handy, das sich
       // zuerst verbindet, die Daten auf dem iPad.
-      ergebnis = lokal === undefined ? remote : erstesMischen(remote, lokal);
+      ergebnis = lokal === undefined ? remote
+        // Termine nicht vereinigen, sonst blieben gelöschte stehen: der frischere Stand gilt
+        : id === "termine" ? ((Number(lokal.stand) || 0) > (Number(remote.stand) || 0) ? lokal : remote)
+        : erstesMischen(remote, lokal);
     } else if (lokal === undefined){
       ergebnis = remote;
     } else {

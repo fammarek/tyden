@@ -204,6 +204,11 @@ durchgehen. Wasser steht nie auf einer Liste.
   bedienen, Playwright mit `proxy: {server: process.env.HTTPS_PROXY}`.
 - Tests: `window.firebase` vor dem Laden durch eine Attrappe ersetzen (compat-API mit
   `collection().doc().collection()`, `onSnapshot`, `set`, `update` mit `FieldPath`).
+- Dokument `termine`: `{stand, min, max, ev, farben}` aus dem Termin-Zwischenspeicher
+  (`EV_STAND`, `GRANGE`, `GOOGLE_EVENTS`, `GCOLORS`). Nur in `syncDokumente()`, wenn
+  `EV_STAND` gesetzt ist; `evCacheSchreiben()` stößt den Abgleich an. Übernommen wird nur
+  ein mindestens so frischer Stand; beim ersten Abgleich gilt der frischere, nicht die
+  Vereinigung. So zeigen Geräte ohne Google-Anmeldung (Echo Show) die Termine.
 - Kopplungscode: 8 Zeichen aus `KOPPEL_ZEICHEN` (ohne 0/O/1/I/L). Das verbundene Gerät
   legt per REST `familien/kopplung-<code klein>-tyden-geraet/daten/einladung` an mit
   `{code, bis}` (10 Minuten); das neue Gerät liest mit `FIREBASE_STANDARD`, löscht den
@@ -256,7 +261,7 @@ Fehler nicht auf. Vor dem Ausliefern alle Reiter einmal durchklicken.
 
 ## Stand
 
-Version 0.14.1. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
+Version 0.15.0. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
 74 Gerichte, 35 Backrezepte.
 
 Offen:

@@ -9,6 +9,22 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.15.0 — 13. Dezember 2026
+
+**Neu**
+- Die Google-Termine kommen über den Abgleich auf alle Geräte. Ein Gerät mit
+  Google-Verbindung, also das iPad, legt die Termine im Familienbereich ab; Echo Show
+  und iPhone zeigen sie in Woche und Monat, ohne sich selbst bei Google anzumelden.
+  Neue Termine kommen an, sobald das iPad Týden öffnet oder im Hintergrund
+  aktualisiert. Sind die Termine älter als zwei Stunden, steht der Stand über dem
+  Kalender.
+
+**Hinweis**
+- Die Datenschutzerklärung nennt jetzt auch, dass Termine bei eingerichtetem Abgleich
+  im eigenen Firebase-Projekt liegen. Am Kalender selbst ändert die App weiterhin nichts.
+
+---
+
 ## v0.14.1 — 13. Dezember 2026
 
 **Behoben**

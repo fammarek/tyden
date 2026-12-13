@@ -48,8 +48,10 @@ Für Firebase gilt die
 <h2>Google Kalender</h2>
 <p>Die Anwendung fordert ausschließlich die Berechtigung
 <code>calendar.readonly</code> an. Sie liest Termine der angezeigten Woche, um sie
-darzustellen. Sie schreibt, ändert oder löscht keine Termine und speichert sie nicht
-dauerhaft. Das Zugriffstoken verbleibt im Browser des Nutzers.</p>
+darzustellen. Sie schreibt, ändert oder löscht keine Termine. Das Zugriffstoken
+verbleibt im Browser des Nutzers. Ist der Abgleich zwischen Geräten eingerichtet,
+legt die Anwendung die gelesenen Termine zusätzlich im Firebase-Projekt des Nutzers
+ab, damit seine anderen Geräte sie ohne eigene Google-Anmeldung anzeigen können.</p>
 <p>Die Verbindung lässt sich jederzeit in der Anwendung über „Trennen" beenden und
 zusätzlich im Google-Konto unter
 <a href="https://myaccount.google.com/permissions">Drittanbieter-Apps mit Kontozugriff</a>

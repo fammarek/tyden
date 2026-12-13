@@ -6,7 +6,7 @@
 
 /* Versionsstand. Bei jeder Änderung hier und in sw.js gleich setzen,
    damit der Offline-Speicher die neue Fassung sicher übernimmt. */
-const VERSION = "0.14.1";
+const VERSION = "0.15.0";
 
 const DAYS = ["Mo","Di","Mi","Do","Fr","Sa","So"];
 const DAYNAME = {Mo:"Montag",Di:"Dienstag",Mi:"Mittwoch",Do:"Donnerstag",Fr:"Freitag",Sa:"Samstag",So:"Sonntag"};
@@ -255,6 +255,7 @@ function evCacheSchreiben(){
       ev: GOOGLE_EVENTS, farben: GCOLORS || null
     }));
   } catch(e){}
+  if (typeof syncAnstossen === "function") syncAnstossen();
 }
 /* Steht die gezeigte Woche in der geladenen Spanne und ist der Stand frisch genug? */
 function evDeckung(){
@@ -277,7 +278,14 @@ function standText(){
 function renderStand(){
   const el = $("#calStand");
   if (!el) return;
-  if (!DB.settings.clientId){ el.hidden = true; return; }
+  if (!DB.settings.clientId){
+    // Ohne eigene Google-Verbindung kommen die Termine über den Abgleich; sagen, wenn sie alt sind
+    if (!EV_STAND || Date.now() - EV_STAND < 2 * 60 * 60 * 1000){ el.hidden = true; return; }
+    el.hidden = false;
+    el.textContent = "Termine von einem anderen Gerät · Stand " + standText() +
+      ". Sie werden frisch, sobald das iPad Týden öffnet.";
+    return;
+  }
   const alt = Date.now() - EV_STAND > 2 * 60 * 60 * 1000;
   if (gToken && !alt){ el.hidden = true; return; }
   el.hidden = false;
