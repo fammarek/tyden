@@ -9,6 +9,21 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.14.0 — 13. Dezember 2026
+
+**Neu**
+- Kopplungscode für neue Geräte. Auf einem verbundenen Gerät unter Zahnrad → Alle
+  Geräte abgleichen auf "Gerät hinzufügen" tippen: Es erscheint ein Code mit 8 Zeichen,
+  etwa K7M2-P9XQ, der 10 Minuten gilt. Auf dem neuen Gerät eintippen, "Verbinden",
+  fertig. Gedacht für Geräte, auf denen sich der lange Einladungscode nicht einfügen
+  lässt, etwa den Echo Show. Groß- und Kleinschreibung und der Bindestrich sind egal;
+  das erste Gerät meldet, sobald das neue verbunden ist. Jeder Code gilt nur einmal.
+
+**Hinweis**
+- Der lange Einladungscode funktioniert weiter wie bisher.
+
+---
+
 ## v0.13.3 — 6. Dezember 2026
 
 **Neu**

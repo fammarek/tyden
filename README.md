@@ -1,4 +1,4 @@
-# Týden · Wochenplan — v0.13.3
+# Týden · Wochenplan — v0.14.0
 
 Ein Wochenplaner fürs iPad: Kalender, Essensplan, Einkaufsliste und ein Notizblock
 für den Apple Pencil. Alles liegt in einer statischen Webseite. Die Daten bleiben
@@ -184,11 +184,21 @@ damit egal. Vorher trotzdem unter Zahnrad → **Sicherung speichern**.
 
 **5 · Weitere Geräte**
 
-1. Auf dem ersten iPad: **Einladung weitergeben** und per Nachricht oder AirDrop an
-   das andere Gerät schicken. Die Einladung beginnt mit `TYDEN1:`.
-2. Auf dem anderen Gerät Týden öffnen (vom Home-Bildschirm, nicht in Safari, sonst
-   landen die Daten im falschen Speicher), Zahnrad → **Alle Geräte abgleichen**, die
-   Einladungscode einfügen, **Verbinden**. Unter dem Knopf steht danach, ob es geklappt hat.
+1. Auf einem schon verbundenen Gerät: Zahnrad → **Alle Geräte abgleichen** →
+   **Gerät hinzufügen**. Es erscheint ein Kopplungscode wie `K7M2-P9XQ`, gültig
+   10 Minuten und nur einmal.
+2. Auf dem neuen Gerät Týden öffnen (beim iPhone vom Home-Bildschirm, nicht in Safari),
+   Zahnrad → **Alle Geräte abgleichen**, den Code eintippen, **Verbinden**.
+   Darunter steht, ob es geklappt hat; das erste Gerät meldet es ebenfalls.
+
+Wer lieber kopiert: **Langen Einladungscode teilen** schickt den dauerhaften Code per
+Nachricht oder AirDrop; er wird ins selbe Feld eingefügt.
+
+### Echo Show
+
+„Alexa, öffne Silk“, dann `fammarek.github.io/tyden/` eintippen und als Lesezeichen
+speichern. Unter Zahnrad den Kopplungscode eingeben wie oben. Danach öffnet
+„Alexa, öffne Silk“ meist wieder Týden, solange auf dem Echo sonst nicht gesurft wird.
 
 Die Einladung ist der Schlüssel zu allen Daten. Nur innerhalb der Familie weitergeben.
 

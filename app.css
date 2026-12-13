@@ -239,6 +239,8 @@ dialog::backdrop{background:rgba(27,42,33,.55);backdrop-filter:blur(3px)}
 .syncergebnis.busy{border-style:dashed;color:var(--muted)}
 .syncergebnis.ok{border-color:var(--leaf);background:rgba(71,117,90,.14)}
 .syncergebnis.warn{border-color:rgba(155,60,50,.55);background:rgba(155,60,50,.1)}
+.koppelcode{display:block;font-family:ui-monospace,Menlo,monospace;font-size:2.1rem;letter-spacing:.12em;
+  color:var(--ink);margin:.45rem 0 .55rem;font-weight:500}
 .syncmanuell{margin-top:.9rem;font-size:.85rem;color:var(--muted)}
 .syncmanuell summary{cursor:pointer;margin-bottom:.6rem}
 .syncpunkt{cursor:pointer;border:1.5px solid var(--ghost)}

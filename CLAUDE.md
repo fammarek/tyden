@@ -31,7 +31,10 @@ Apple Pencil. Tschechische Bezüge sind gewollt (Name, Gerichte, Sonderzeichen).
 
 - **Keine Geheimnisse ins Repository.** Das Repository ist öffentlich. API-Schlüssel
   und Client-IDs trägt der Nutzer in der App ein, gespeichert wird nur im
-  `localStorage` seines Geräts.
+  `localStorage` seines Geräts. **Einzige Ausnahme**, vom Nutzer am 13.12.2026
+  ausdrücklich freigegeben: die Firebase-Webkonfiguration (`FIREBASE_STANDARD` in
+  sync.js). Sie ist kein Geheimnis und auf die Seite beschränkt; ohne sie gäbe es
+  keinen kurzen Kopplungscode. Der **Familien-Code** kommt nie ins Repository.
 - **Google nur lesend.** Scope ausschließlich `calendar.readonly`. Niemals schreibend
   auf den Kalender zugreifen.
 - Autorisierte JavaScript-Herkunft bei Google: genau `https://fammarek.github.io`,
@@ -197,6 +200,11 @@ durchgehen. Wasser steht nie auf einer Liste.
   bedienen, Playwright mit `proxy: {server: process.env.HTTPS_PROXY}`.
 - Tests: `window.firebase` vor dem Laden durch eine Attrappe ersetzen (compat-API mit
   `collection().doc().collection()`, `onSnapshot`, `set`, `update` mit `FieldPath`).
+- Kopplungscode: 8 Zeichen aus `KOPPEL_ZEICHEN` (ohne 0/O/1/I/L). Das verbundene Gerät
+  legt per REST `familien/kopplung-<code klein>-tyden-geraet/daten/einladung` an mit
+  `{code, bis}` (10 Minuten); das neue Gerät liest mit `FIREBASE_STANDARD`, löscht den
+  Eintrag sofort und verbindet sich. Kommt ohne Regeländerung aus (Pfad ab 20 Zeichen).
+  Das erste Gerät fragt alle 4 Sekunden nach und meldet, sobald der Eintrag weg ist.
 - Neue Gerichte, die auf den Geräten erscheinen sollen, müssen auch ins Firestore-Dokument
   `rezepte` des Familienbereichs (Format `{liste: {__liste: "<JSON>"}}`, per REST
   `PATCH …/daten/rezepte?updateMask.fieldPaths=liste`). Die Arbeitskopie auf den Geräten
@@ -244,7 +252,7 @@ Fehler nicht auf. Vor dem Ausliefern alle Reiter einmal durchklicken.
 
 ## Stand
 
-Version 0.13.3. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
+Version 0.14.0. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
 74 Gerichte, 35 Backrezepte.
 
 Offen:

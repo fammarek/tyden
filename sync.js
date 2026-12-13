@@ -29,6 +29,20 @@ const FB_SKRIPTE = ["firebase-app-compat.js", "firebase-firestore-compat.js"];
    (Google-Zugang, Kalenderauswahl, Kurzbefehl) bleibt je Gerät. */
 const SYNC_SETTINGS = ["port", "lock"];
 
+/* Die Firebase-Webkonfiguration der Familie. Kein Geheimnis: Google gibt sie
+   jeder Firebase-Webseite mit, und der Schlüssel ist auf fammarek.github.io und
+   Firestore beschränkt. Der eigentliche Schlüssel zu den Daten ist der
+   Familien-Code, und der steht nie hier. Nur so reicht einem neuen Gerät
+   ein kurzer Kopplungscode, etwa auf dem Echo Show, wo sich nichts einfügen lässt. */
+const FIREBASE_STANDARD = {
+  apiKey: "AIzaSyCQAS-ZQzyDAZ7EPGXYFFeiIsspK-yJ8Jw",
+  authDomain: "tyden-familie-10cf59a0.firebaseapp.com",
+  projectId: "tyden-familie-10cf59a0",
+  storageBucket: "tyden-familie-10cf59a0.firebasestorage.app",
+  messagingSenderId: "979225976658",
+  appId: "1:979225976658:web:2966d552eb73503148a48b"
+};
+
 let syncFs = null;          // Firestore-Instanz
 let syncAbmelden = null;    // beendet den Live-Abgleich
 let syncBasis = {};
@@ -430,6 +444,110 @@ function syncTrennen(){
   setTimeout(() => location.reload(), 1200);
 }
 
+/* ---------- Kopplungscode ----------
+   Ein verbundenes Gerät legt für 10 Minuten einen Eintrag mit dem Familien-Code
+   unter einem Pfad ab, der aus einem kurzen Code entsteht. Das neue Gerät liest
+   ihn mit demselben Code und löscht ihn sofort. Die bestehende Firestore-Regel
+   (Pfad ab 20 Zeichen) erlaubt das ohne Änderung. 8 Zeichen aus 31 sind zu viele,
+   um sie in 10 Minuten durchzuprobieren; 6 Ziffern wären es nicht. */
+const KOPPEL_ZEICHEN = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const KOPPEL_MINUTEN = 10;
+let koppelTimer = null;
+function koppelSauber(t){
+  const s = String(t || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  return s.length === 8 && s.split("").every(c => KOPPEL_ZEICHEN.indexOf(c) >= 0) ? s : "";
+}
+function koppelUrl(cfg, k){
+  return "https://firestore.googleapis.com/v1/projects/" + cfg.projectId +
+    "/databases/(default)/documents/familien/kopplung-" + k.toLowerCase() + "-tyden-geraet/daten";
+}
+function koppelAnzeige(k){ return k.slice(0, 4) + "-" + k.slice(4); }
+function syncErgebnisCode(k, bis){
+  const el = $("#syncErgebnis");
+  if (!el) return;
+  const z = new Date(bis);
+  el.hidden = false;
+  el.className = "syncergebnis busy";
+  el.innerHTML = 'Kopplungscode für das neue Gerät:<span class="koppelcode">' + esc(koppelAnzeige(k)) +
+    '</span>Dort unter Zahnrad → Alle Geräte abgleichen eintippen und auf <b>Verbinden</b> tippen. ' +
+    'Gültig bis ' + z.getHours() + ":" + String(z.getMinutes()).padStart(2, "0") + " Uhr, nur einmal.";
+}
+async function geraetHinzufuegen(){
+  const g = syncGespeichert();
+  if (!g) return;
+  const cfg = g.config || FIREBASE_STANDARD;
+  if (cfg.projectId !== FIREBASE_STANDARD.projectId){
+    syncErgebnis("✗ Dieses Gerät nutzt ein eigenes Firebase-Projekt. Dafür gibt es keinen Kopplungscode, bitte den langen Einladungscode teilen.", "warn");
+    return;
+  }
+  clearInterval(koppelTimer);
+  let k = "";
+  crypto.getRandomValues(new Uint8Array(8)).forEach(b => { k += KOPPEL_ZEICHEN[b % KOPPEL_ZEICHEN.length]; });
+  const bis = Date.now() + KOPPEL_MINUTEN * 60000;
+  const basis = koppelUrl(cfg, k);
+  try {
+    const r = await fetch(basis + "?documentId=einladung&key=" + encodeURIComponent(cfg.apiKey), {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({fields: {code: {stringValue: g.code}, bis: {integerValue: String(bis)}}})
+    });
+    if (!r.ok) throw new Error("Firebase meldet " + r.status);
+  } catch(err){
+    syncErgebnis("✗ Kopplungscode ließ sich nicht anlegen: " + err.message + " Ist das Gerät online?", "warn");
+    return;
+  }
+  syncErgebnisCode(k, bis);
+  const eintrag = basis + "/einladung?key=" + encodeURIComponent(cfg.apiKey);
+  // Nachsehen, ob das neue Gerät den Code eingelöst hat (dann ist der Eintrag weg)
+  koppelTimer = setInterval(async () => {
+    if (Date.now() > bis){
+      clearInterval(koppelTimer);
+      fetch(eintrag, {method: "DELETE"}).catch(() => {});
+      syncErgebnis("Der Kopplungscode ist abgelaufen. Bei Bedarf einen neuen erzeugen.", "warn");
+      return;
+    }
+    try {
+      const r = await fetch(eintrag);
+      if (r.status === 404){
+        clearInterval(koppelTimer);
+        syncErgebnis("✓ Das neue Gerät ist verbunden. Es zeigt in ein paar Sekunden denselben Stand.", "ok");
+      }
+    } catch(e){}
+  }, 4000);
+}
+async function koppeln(k){
+  const cfg = FIREBASE_STANDARD;
+  const eintrag = koppelUrl(cfg, k) + "/einladung?key=" + encodeURIComponent(cfg.apiKey);
+  syncErgebnis("Suche den Kopplungscode …", "busy");
+  let d;
+  try {
+    const r = await fetch(eintrag);
+    if (r.status === 404){
+      syncErgebnis("✗ Diesen Kopplungscode gibt es nicht oder nicht mehr. Bitte genau abtippen oder auf dem anderen Gerät einen neuen erzeugen.", "warn");
+      return;
+    }
+    if (!r.ok) throw new Error("Firebase meldet " + r.status);
+    d = await r.json();
+  } catch(err){
+    syncErgebnis("✗ Firebase ist nicht erreichbar: " + err.message + " Ist das Gerät online?", "warn");
+    return;
+  }
+  const f = d.fields || {};
+  const code = f.code && f.code.stringValue;
+  const bis = Number(f.bis && f.bis.integerValue) || 0;
+  fetch(eintrag, {method: "DELETE"}).catch(() => {});
+  // zwei Minuten Spielraum, falls die Uhren der Geräte nicht ganz gleich gehen
+  if (!code || Date.now() > bis + 2 * 60000){
+    syncErgebnis("✗ Der Kopplungscode ist abgelaufen. Bitte auf dem anderen Gerät einen neuen erzeugen.", "warn");
+    return;
+  }
+  syncSpeichern({config: cfg, code: codeSauber(code)});
+  syncFehler = "";
+  syncStatus();
+  syncPruefen();
+  syncStarten();
+}
+
 /* ---------- Nachweis ----------
    Nach dem Verbinden fragt die App Firebase unabhängig vom Live-Abgleich,
    was dort für diese Familie liegt. Erst das zeigt sicher, dass es geklappt hat. */
@@ -517,10 +635,13 @@ function syncStatus(){
 function syncVerbinden(){
   // Leerzeichen und Zeilenumbrüche vom Kopieren entfernen
   const roh = $("#syncEinladung").value.replace(/\s+/g, "");
+  const kurz = koppelSauber(roh);
+  if (kurz){ koppeln(kurz); return; }
   let d = einladungLesen(roh);
   if (!d && roh){
-    syncErgebnis("✗ Der Einladungscode ist unvollständig oder beschädigt. Bitte noch einmal ganz kopieren: " +
-      "er beginnt mit TYDEN1: und ist sehr lang.", "warn");
+    syncErgebnis(roh.length <= 12
+      ? "✗ Ein Kopplungscode hat genau 8 Zeichen, etwa K7M2-P9XQ. Die Buchstaben O, I und L und die Ziffern 0 und 1 kommen nicht vor."
+      : "✗ Der Einladungscode ist unvollständig oder beschädigt. Bitte noch einmal ganz kopieren: er beginnt mit TYDEN1: und ist sehr lang.", "warn");
     return;
   }
   if (!d){
@@ -540,6 +661,7 @@ function syncVerbinden(){
 }
 function initSync(){
   const v = $("#syncVerbinden"); if (v) v.onclick = syncVerbinden;
+  const plus = $("#syncGeraet"); if (plus) plus.onclick = geraetHinzufuegen;
   const j = $("#syncJetzt");
   if (j) j.onclick = () => {
     if (!syncFs){ syncPruefen(); syncStarten(); return; }

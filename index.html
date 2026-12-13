@@ -408,13 +408,14 @@
     <h3>Alle Geräte abgleichen</h3>
     <div id="syncStatus" class="gstatus"></div>
     <div id="syncEinrichten">
-      <p class="hint">Damit iPad und iPhone dasselbe zeigen: Essensplan, Einkaufs- und Backliste
-        mit Haken, Vorrat, Rezepte, Vorhaben und Notizen. Auf <b>jedem</b> Gerät denselben
-        Einladungscode einfügen und auf <b>Verbinden</b> tippen.</p>
+      <p class="hint">Damit alle Geräte dasselbe zeigen: Essensplan, Einkaufs- und Backliste
+        mit Haken, Vorrat, Rezepte, Vorhaben und Notizen. Am einfachsten: auf einem schon
+        verbundenen Gerät unter Zahnrad <b>Gerät hinzufügen</b> tippen und den Kopplungscode
+        hier eingeben.</p>
       <div class="field">
-        <label class="lbl">Einladungscode (beginnt mit TYDEN1:)</label>
-        <textarea id="syncEinladung" rows="3" autocapitalize="off" autocorrect="off" spellcheck="false"
-          placeholder="TYDEN1:…"></textarea>
+        <label class="lbl">Kopplungscode (8 Zeichen) oder langer Einladungscode</label>
+        <textarea id="syncEinladung" rows="2" autocapitalize="characters" autocorrect="off" spellcheck="false"
+          placeholder="z. B. K7M2-P9XQ"></textarea>
       </div>
       <div class="baracts"><button class="btn" id="syncVerbinden">Verbinden</button></div>
       <details class="syncmanuell">
@@ -431,11 +432,14 @@
     </div>
     <div id="syncVerbunden">
       <div class="baracts">
-        <button class="btn" id="syncJetzt">Jetzt abgleichen und prüfen</button>
-        <button class="btn ghost" id="syncKopieren">Einladungscode für weiteres Gerät</button>
+        <button class="btn" id="syncGeraet">Gerät hinzufügen</button>
+        <button class="btn ghost" id="syncJetzt">Jetzt abgleichen und prüfen</button>
+        <button class="btn ghost" id="syncKopieren">Langen Einladungscode teilen</button>
         <button class="btn ghost" id="syncTrennen">Trennen</button>
       </div>
-      <p class="hint">Der Einladungscode ist der Schlüssel zu allen Daten. Nur innerhalb der Familie weitergeben.</p>
+      <p class="hint"><b>Gerät hinzufügen</b> zeigt einen kurzen Code, der 10 Minuten gilt, zum
+        Abtippen auf dem neuen Gerät. Der lange Einladungscode ist der dauerhafte Schlüssel zu
+        allen Daten. Beide nur innerhalb der Familie weitergeben.</p>
     </div>
     <div id="syncErgebnis" class="syncergebnis" hidden></div>
     <hr>
