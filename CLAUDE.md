@@ -230,6 +230,13 @@ durchgehen. Wasser steht nie auf einer Liste.
   `rezepte` des Familienbereichs (Format `{liste: {__liste: "<JSON>"}}`, per REST
   `PATCH …/daten/rezepte?updateMask.fieldPaths=liste`). Die Arbeitskopie auf den Geräten
   hat Vorrang vor der Datei; über den Abgleich kommt die Änderung ohne *Zurücksetzen* an.
+- Basis liegt seit v0.18.0 unter `tyden.sync.basis2` (alte `tyden.sync.basis` wird
+  gelöscht), und `syncEmpfangen()` überspringt Dokumente, die nicht in `SYNC_BEKANNT`
+  stehen. Grund: Eine noch im Hintergrund laufende v0.15 hat sich das neue Dokument
+  `notizpunkte` als Basis gemerkt; v0.16 hielt danach den alten lokalen Stand für eine
+  Änderung und schrieb die Weihnachts-Punkte zurück an die verschwundene Seite.
+  **Bei jedem neuen Dokumenttyp** den Namen in `SYNC_BEKANNT` aufnehmen und, wenn ein
+  bestehendes Dokument sein Format ändert, einen neuen Dokumentnamen nehmen.
 - Falle: Übernommene Objekte immer kopieren. Teilen sich DB und Basis ein Objekt,
   sieht der Abgleich lokale Änderungen nicht mehr.
 
@@ -273,7 +280,7 @@ Fehler nicht auf. Vor dem Ausliefern alle Reiter einmal durchklicken.
 
 ## Stand
 
-Version 0.17.0. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
+Version 0.18.0. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
 74 Gerichte, 35 Backrezepte.
 
 Offen:

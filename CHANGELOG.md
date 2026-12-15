@@ -9,6 +9,21 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.18.0 — 15. Dezember 2026
+
+**Behoben**
+- Die vier Weihnachts-Punkte (Geschenke, Glühwein, Silvesterknaller,
+  Weihnachtsoutfits) landeten nach dem Update auf 0.16 auf einer Seite
+  "Wiederhergestellt" statt auf "Weihnachten". Ursache: Auf einem Gerät lief beim
+  Update noch die alte Fassung im Hintergrund. Sie hat sich den neuen Notizbereich
+  gemerkt, ohne ihn zu verstehen, und die neue Fassung hielt danach den alten Stand
+  des Geräts für eine frische Änderung. Die Punkte stehen wieder auf "Weihnachten".
+- Jede Fassung merkt sich jetzt nur noch Bereiche, die sie selbst versteht. Beim
+  ersten Start dieser Version gleicht jedes Gerät einmal vollständig mit Firebase ab,
+  statt sich auf früher Gemerktes zu verlassen.
+
+---
+
 ## v0.17.0 — 15. Dezember 2026
 
 **Behoben**

@@ -21,7 +21,16 @@
    ============================================================ */
 
 const SYNC_KEY   = "tyden.sync";        // {config, code}
-const SYNC_BASIS = "tyden.sync.basis";  // {docId: zuletzt gemeinsamer Stand}
+// {docId: zuletzt gemeinsamer Stand}. Neuer Name seit v0.18.0: Unter dem alten hatte
+// eine im Hintergrund noch laufende ältere Fassung Bereiche gemerkt, die sie nicht
+// verstand, und die neue Fassung hielt danach ihren alten Stand für eine Änderung.
+const SYNC_BASIS = "tyden.sync.basis2";
+const SYNC_BASIS_ALT = "tyden.sync.basis";
+/* Nur Bereiche, die diese Fassung selbst schreibt und liest, nimmt sie in die Basis
+   auf. Alles andere (alte oder künftige Dokumente) bleibt unberührt. */
+const SYNC_BEKANNT = ["notizen", "vorrat2", "vorhaben2", "notizpunkte", "backen",
+  "einstellungen", "rezepte", "backrezepte", "termine"];
+function syncBekannt(id){ return id.indexOf("woche_") === 0 || SYNC_BEKANNT.indexOf(id) >= 0; }
 const FB_VERSION = "10.12.2";
 const FB_SKRIPTE = ["firebase-app-compat.js", "firebase-firestore-compat.js"];
 
@@ -66,6 +75,7 @@ function syncSpeichern(d){
 function basisLaden(){
   try { syncBasis = JSON.parse(localStorage.getItem(SYNC_BASIS) || "{}") || {}; }
   catch(e){ syncBasis = {}; }
+  try { localStorage.removeItem(SYNC_BASIS_ALT); } catch(e){}
 }
 function basisSpeichern(){
   try { localStorage.setItem(SYNC_BASIS, JSON.stringify(syncBasis)); } catch(e){}
@@ -396,6 +406,7 @@ function syncEmpfangen(snap){
 
   docs.forEach(doc => {
     const id = doc.id;
+    if (!syncBekannt(id)) return;
     const remote = dekodieren(doc.data());
     syncRemote[id] = remote;
     const lokal = alleLokal[id];
