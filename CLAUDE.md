@@ -180,10 +180,18 @@ durchgehen. Wasser steht nie auf einer Liste.
 - Firestore-Pfad `familien/<Familien-Code>/daten/<Dokument>`. Regeln erlauben Lesen und
   Schreiben nur bei Codelänge ab 20; Auflisten von `familien` ist nicht erlaubt.
   Keine Firebase-Anmeldung, der Code ist der Schlüssel.
-- Dokumente: `woche_<KW-Schlüssel>`, `notizen`, `vorrat`, `vorhaben`, `todos`, `backen`,
+- Dokumente: `woche_<KW-Schlüssel>`, `notizen`, `vorrat`, `vorhaben2`, `notizpunkte`, `backen`,
   `einstellungen` (nur `port`, `lock`), `rezepte` und `backrezepte` (nur wenn lokal eine
   Arbeitskopie existiert). Abbildung in `syncDokumente()` und `syncUebernehmen()`.
 - Drei-Wege-Abgleich je Feldpfad gegen `tyden.sync.basis`; Listen sind Blätter.
+  Ausnahme seit v0.16.0: Notizen-Punkte, Notizen-Seiten und Vorhaben gehen als Objekt
+  nach `id` (`nachId()`/`vonId()`, Reihenfolge in `_pos`) in die Dokumente `notizpunkte`
+  (`punkte`, `seiten`) und `vorhaben2` (`eintraege`). Vorher waren es ganze Listen in
+  `todos` und `vorhaben`; dabei hat ein Gerät mit älterer Seitenliste die Seite
+  "Weihnachten" weggeschrieben. Die alten Dokumente werden nicht mehr gelesen oder
+  geschrieben. Punkte ohne Seite bekommen in `todoSeiten()` eine Seite
+  "Wiederhergestellt", die wieder verschwindet, sobald sie leer ist.
+  Noch als ganze Liste: `extra` in den Wochen und `vorrat`.
   Lokale Änderungen gewinnen bei Überschneidung. Beim allerersten Abgleich eines
   Geräts wird mit `erstesMischen()` vereinigt (nichts Vorhandenes durch Leeres ersetzen,
   Listen mit `id` vereinigen), damit ein leeres Handy das iPad nicht überschreibt.
@@ -261,7 +269,7 @@ Fehler nicht auf. Vor dem Ausliefern alle Reiter einmal durchklicken.
 
 ## Stand
 
-Version 0.15.0. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
+Version 0.16.0. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
 74 Gerichte, 35 Backrezepte.
 
 Offen:

@@ -18,6 +18,21 @@ function todoSeiten(){
     todos().forEach(t => { if (!t.gruppe) t.gruppe = "p1"; });
     save();
   }
+  // Punkte, deren Seite fehlt, nicht verstecken: Seite "Wiederhergestellt" anlegen
+  const ids = new Set(DB.todoPages.map(s => s.id));
+  const fehlend = todos().map(t => t.gruppe)
+    .filter((g, i, a) => g && g !== "vorhaben" && !ids.has(g) && a.indexOf(g) === i);
+  if (fehlend.length){
+    fehlend.forEach(g => DB.todoPages.push({id: g, name: "Wiederhergestellt"}));
+    save();
+  }
+  // Leer gewordene Ersatzseiten wieder weg, etwa wenn der Abgleich die Punkte
+  // inzwischen ihrer richtigen Seite zugeordnet hat
+  const leer = DB.todoPages.filter(s => s.name === "Wiederhergestellt" && !todos().some(t => t.gruppe === s.id));
+  if (leer.length && DB.todoPages.length > leer.length){
+    DB.todoPages = DB.todoPages.filter(s => leer.indexOf(s) < 0);
+    save();
+  }
   return DB.todoPages;
 }
 function todoSeiteAktiv(){

@@ -9,6 +9,26 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.16.0 — 15. Dezember 2026
+
+**Behoben**
+- Notizen-Seiten konnten beim Abgleich verschwinden. Die Seite "Weihnachten" vom
+  29. November ging so verloren: Ein anderes Gerät hat seine ältere Liste der Seiten
+  gespeichert und damit die neue überschrieben. Ihre vier Punkte (Geschenke, Glühwein,
+  Silvesterknaller, Weihnachtsoutfits) waren noch da, nur unsichtbar; sie stehen jetzt
+  wieder auf der Seite "Weihnachten".
+- Seiten, Punkte und Vorhaben werden jetzt einzeln abgeglichen statt als ganze Liste.
+  Zwei Geräte können gleichzeitig Seiten anlegen, Punkte eintragen oder löschen, ohne
+  sich gegenseitig etwas wegzuschreiben.
+- Hängt ein Punkt doch einmal an einer Seite, die es nicht mehr gibt, erscheint er auf
+  einer Seite "Wiederhergestellt", statt unsichtbar zu bleiben.
+
+**Hinweis**
+- Alle Geräte bitte auf diese Version bringen (Týden einmal ganz schließen und neu
+  öffnen). Ältere Versionen sehen neue Notizen-Punkte und Vorhaben nicht mehr.
+
+---
+
 ## v0.15.0 — 13. Dezember 2026
 
 **Neu**

@@ -125,8 +125,12 @@ function syncDokumente(){
   Object.keys(DB.weeks || {}).forEach(k => { d["woche_" + k] = DB.weeks[k]; });
   d.notizen = DB.notes || {};
   d.vorrat = {liste: DB.pantry || []};
-  d.vorhaben = {liste: DB.vorhaben || []};
-  d.todos = {liste: DB.todos || [], seiten: DB.todoPages || []};
+  // Punkte, Seiten und Vorhaben einzeln nach Kennung, nicht als ganze Liste: sonst
+  // schreibt ein Gerät mit älterer Liste die Einträge des anderen weg (so ging im
+  // November die Seite "Weihnachten" verloren). Neue Dokumentnamen, damit ältere
+  // App-Fassungen, die noch "todos" und "vorhaben" schreiben, nicht dazwischenfunken.
+  d.notizpunkte = {punkte: nachId(DB.todos || []), seiten: nachId(DB.todoPages || [])};
+  d.vorhaben2 = {eintraege: nachId(DB.vorhaben || [])};
   d.backen = DB.backen || {};
   const e = {};
   SYNC_SETTINGS.forEach(k => { if (DB.settings[k] !== undefined) e[k] = DB.settings[k]; });
@@ -149,11 +153,13 @@ function syncUebernehmen(id, v){
   switch (id){
     case "notizen":  DB.notes = v; break;
     case "vorrat":   if (Array.isArray(v.liste)) DB.pantry = v.liste; break;
-    case "vorhaben": DB.vorhaben = Array.isArray(v.liste) ? v.liste : []; break;
-    case "todos":
-      DB.todos = Array.isArray(v.liste) ? v.liste : [];
-      if (Array.isArray(v.seiten) && v.seiten.length) DB.todoPages = v.seiten;
+    case "vorhaben2": DB.vorhaben = vonId(v.eintraege); break;
+    case "notizpunkte": {
+      DB.todos = vonId(v.punkte);
+      const seiten = vonId(v.seiten);
+      if (seiten.length) DB.todoPages = seiten;
       break;
+    }
     case "backen":   DB.backen = Object.assign({sel:{}, checked:{}, buy:{}}, v); break;
     case "einstellungen":
       SYNC_SETTINGS.forEach(k => { if (v[k] !== undefined) DB.settings[k] = v[k]; });
@@ -175,6 +181,22 @@ function syncUebernehmen(id, v){
       if (Array.isArray(v.liste) && v.liste.length){ BACKEN = v.liste; saveBacken(); }
       break;
   }
+}
+
+/* Liste mit Kennungen als Objekt {id: Eintrag}; die Reihenfolge reist in _pos mit. */
+function nachId(liste){
+  const o = {};
+  (liste || []).forEach((x, i) => {
+    if (x && x.id !== undefined) o[String(x.id)] = Object.assign({}, x, {_pos: i});
+  });
+  return o;
+}
+function vonId(o){
+  if (Array.isArray(o)) return o;   // falls noch eine alte Liste ankommt
+  return Object.values(o || {})
+    .filter(x => x && typeof x === "object")
+    .sort((a, b) => (a._pos || 0) - (b._pos || 0) || String(a.id).localeCompare(String(b.id)))
+    .map(x => { const y = Object.assign({}, x); delete y._pos; return y; });
 }
 
 /* ---------- Feldweiser Vergleich ----------
