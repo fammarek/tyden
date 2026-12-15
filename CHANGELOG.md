@@ -9,6 +9,19 @@ unter Zahnrad → Daten.
 
 ---
 
+## v0.17.0 — 15. Dezember 2026
+
+**Behoben**
+- Auch der Vorrat und die eigenen Punkte auf der Einkaufsliste (etwa "Spülmittel")
+  werden jetzt einzeln abgeglichen. Tragen zwei Geräte gleichzeitig etwas ein oder
+  nimmt eines etwas aus dem Vorrat, bleibt alles erhalten.
+
+**Hinweis**
+- Wieder alle Geräte auf diese Version bringen. Ältere Versionen sehen neue Einträge
+  im Vorrat und neue eigene Punkte nicht mehr.
+
+---
+
 ## v0.16.0 — 15. Dezember 2026
 
 **Behoben**

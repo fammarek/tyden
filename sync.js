@@ -122,9 +122,17 @@ function einladungLesen(text){
 /* ---------- Abbildung DB <-> Dokumente ---------- */
 function syncDokumente(){
   const d = {};
-  Object.keys(DB.weeks || {}).forEach(k => { d["woche_" + k] = DB.weeks[k]; });
+  // Eigene Punkte der Einkaufsliste einzeln nach Kennung (extra2), damit zwei Geräte
+  // gleichzeitig etwas eintragen können; die alte Liste "extra" fällt dabei weg
+  Object.keys(DB.weeks || {}).forEach(k => {
+    const w = Object.assign({}, DB.weeks[k]);
+    if (Array.isArray(w.extra)){ w.extra2 = nachId(w.extra); delete w.extra; }
+    d["woche_" + k] = w;
+  });
   d.notizen = DB.notes || {};
-  d.vorrat = {liste: DB.pantry || []};
+  // Vorrat als {Name: Position}: Hinzufügen und Entfernen auf zwei Geräten gleichzeitig
+  // geht nicht mehr verloren. Neuer Name, damit ältere App-Fassungen nicht dazwischenfunken.
+  d.vorrat2 = {namen: nachName(DB.pantry || [])};
   // Punkte, Seiten und Vorhaben einzeln nach Kennung, nicht als ganze Liste: sonst
   // schreibt ein Gerät mit älterer Liste die Einträge des anderen weg (so ging im
   // November die Seite "Weihnachten" verloren). Neue Dokumentnamen, damit ältere
@@ -149,10 +157,20 @@ function syncDokumente(){
 function syncUebernehmen(id, v){
   // eigene Kopie, sonst verändert jede lokale Änderung auch die gemerkte Basis
   v = JSON.parse(JSON.stringify(v || {}));
-  if (id.indexOf("woche_") === 0){ DB.weeks[id.slice(6)] = v; return; }
+  if (id.indexOf("woche_") === 0){
+    const ex = v.extra2 ? vonId(v.extra2) : (Array.isArray(v.extra) ? v.extra : []);
+    delete v.extra2;
+    v.extra = ex;
+    DB.weeks[id.slice(6)] = v;
+    return;
+  }
   switch (id){
     case "notizen":  DB.notes = v; break;
-    case "vorrat":   if (Array.isArray(v.liste)) DB.pantry = v.liste; break;
+    case "vorrat2": {
+      const namen = vonName(v.namen);
+      if (namen.length) DB.pantry = namen;
+      break;
+    }
     case "vorhaben2": DB.vorhaben = vonId(v.eintraege); break;
     case "notizpunkte": {
       DB.todos = vonId(v.punkte);
@@ -197,6 +215,17 @@ function vonId(o){
     .filter(x => x && typeof x === "object")
     .sort((a, b) => (a._pos || 0) - (b._pos || 0) || String(a.id).localeCompare(String(b.id)))
     .map(x => { const y = Object.assign({}, x); delete y._pos; return y; });
+}
+
+/* Liste von Namen ohne Kennung (Vorrat) als {Name: Position} */
+function nachName(liste){
+  const o = {};
+  (liste || []).forEach((n, i) => { if (n !== "" && n != null && o[n] === undefined) o[String(n)] = i; });
+  return o;
+}
+function vonName(o){
+  if (Array.isArray(o)) return o;
+  return Object.keys(o || {}).sort((a, b) => (o[a] - o[b]) || a.localeCompare(b, "de"));
 }
 
 /* ---------- Feldweiser Vergleich ----------

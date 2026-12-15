@@ -180,7 +180,7 @@ durchgehen. Wasser steht nie auf einer Liste.
 - Firestore-Pfad `familien/<Familien-Code>/daten/<Dokument>`. Regeln erlauben Lesen und
   Schreiben nur bei Codelänge ab 20; Auflisten von `familien` ist nicht erlaubt.
   Keine Firebase-Anmeldung, der Code ist der Schlüssel.
-- Dokumente: `woche_<KW-Schlüssel>`, `notizen`, `vorrat`, `vorhaben2`, `notizpunkte`, `backen`,
+- Dokumente: `woche_<KW-Schlüssel>`, `notizen`, `vorrat2`, `vorhaben2`, `notizpunkte`, `backen`,
   `einstellungen` (nur `port`, `lock`), `rezepte` und `backrezepte` (nur wenn lokal eine
   Arbeitskopie existiert). Abbildung in `syncDokumente()` und `syncUebernehmen()`.
 - Drei-Wege-Abgleich je Feldpfad gegen `tyden.sync.basis`; Listen sind Blätter.
@@ -191,7 +191,11 @@ durchgehen. Wasser steht nie auf einer Liste.
   "Weihnachten" weggeschrieben. Die alten Dokumente werden nicht mehr gelesen oder
   geschrieben. Punkte ohne Seite bekommen in `todoSeiten()` eine Seite
   "Wiederhergestellt", die wieder verschwindet, sobald sie leer ist.
-  Noch als ganze Liste: `extra` in den Wochen und `vorrat`.
+  Seit v0.17.0 ebenso: eigene Punkte der Einkaufsliste als `extra2` (nach `id`) im
+  Wochendokument, das alte Feld `extra` wird dabei gelöscht; der Vorrat als Dokument
+  `vorrat2` mit `namen: {Name: Position}` (`nachName()`/`vonName()`), das alte
+  Dokument `vorrat` wird nicht mehr gelesen. Ganze Listen gibt es im Abgleich nur noch
+  bei den Rezepten (`rezepte`, `backrezepte`) und den Terminen.
   Lokale Änderungen gewinnen bei Überschneidung. Beim allerersten Abgleich eines
   Geräts wird mit `erstesMischen()` vereinigt (nichts Vorhandenes durch Leeres ersetzen,
   Listen mit `id` vereinigen), damit ein leeres Handy das iPad nicht überschreibt.
@@ -269,7 +273,7 @@ Fehler nicht auf. Vor dem Ausliefern alle Reiter einmal durchklicken.
 
 ## Stand
 
-Version 0.16.0. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
+Version 0.17.0. Sieben Reiter: Woche, Monat, Einkauf, Backen, Wochennotizen, Notizen.
 74 Gerichte, 35 Backrezepte.
 
 Offen:
